@@ -1,0 +1,503 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Owner Dashboard | Hostel Management</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/owner.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="bi bi-buildings"></i>
+            </div>
+            <div>
+                <h4>Roomio</h4>
+                <small>Hostel Management System</small>
+            </div>
+        </div>
+
+        <div class="sidebar-heading">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="#dashboard" class="menu-link active">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#students" class="menu-link">
+                <i class="bi bi-people"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="#rooms" class="menu-link">
+                <i class="bi bi-door-open"></i>
+                <span>Room Management</span>
+            </a>
+
+            <a href="#payments" class="menu-link">
+                <i class="bi bi-credit-card"></i>
+                <span>Payments</span>
+            </a>
+
+            <a href="#complaints" class="menu-link">
+                <i class="bi bi-chat-left-text"></i>
+                <span>Complaints</span>
+            </a>
+
+            <a href="#gatepasses" class="menu-link">
+                <i class="bi bi-pass"></i>
+                <span>Gate Pass</span>
+            </a>
+
+            <a href="#mess" class="menu-link">
+                <i class="bi bi-egg-fried"></i>
+                <span>Mess Menu</span>
+            </a>
+
+            <a href="#notifications" class="menu-link">
+                <i class="bi bi-bell"></i>
+                <span>Notifications</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#settings" class="menu-link">
+                <i class="bi bi-gear"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="#logout" class="menu-link logout-link" id="logoutBtn">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <h5 class="mb-0">Owner Dashboard</h5>
+                    <small class="text-muted">Welcome back, Manager!</small>
+                </div>
+
+            </div>
+
+            <div class="navbar-right">
+
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="searchInput"
+                           placeholder="Search students...">
+                </div>
+
+                <button class="notification-btn"
+                        onclick="showSection('notifications')">
+                    <i class="bi bi-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="profile">
+                    <div class="profile-avatar">M</div>
+                    <div class="profile-info">
+                        <strong>Manager</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="content-area">
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="page-section">
+
+                <div class="page-heading">
+                    <div>
+                        <h2>Dashboard Overview</h2>
+                        <p>Here's what's happening in your hostel today.</p>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="window.print()">
+                        <i class="bi bi-download"></i>
+                        Download Report
+                    </button>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div>
+                            <p>Total Students</p>
+                            <h3>120</h3>
+                            <small class="positive">Registered students</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="bi bi-door-open"></i>
+                        </div>
+                        <div>
+                            <p>Total Rooms</p>
+                            <h3>40</h3>
+                            <small class="positive">Available hostel rooms</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="bi bi-house-check"></i>
+                        </div>
+                        <div>
+                            <p>Occupied Beds</p>
+                            <h3>95</h3>
+                            <small>95 / 120 beds occupied</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon red">
+                            <i class="bi bi-wallet2"></i>
+                        </div>
+                        <div>
+                            <p>Pending Payments</p>
+                            <h3>12</h3>
+                            <small class="negative">Needs attention</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Occupancy and Activities -->
+                <div class="dashboard-grid">
+
+                    <div class="content-card">
+                        <div class="card-heading">
+                            <h5>Room Occupancy</h5>
+                            <span class="badge bg-success">79% Occupied</span>
+                        </div>
+
+                        <div class="occupancy-info">
+                            <h2>95 <small>/ 120 Beds</small></h2>
+                            <div class="progress">
+                                <div class="progress-bar bg-primary"
+                                     style="width: 79%"></div>
+                            </div>
+                            <div class="occupancy-labels">
+                                <span>Occupied: 95</span>
+                                <span>Available: 25</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-heading">
+                            <h5>Quick Summary</h5>
+                        </div>
+
+                        <div class="summary-item">
+                            <span><i class="bi bi-chat-left-text"></i>
+                                Pending Complaints</span>
+                            <strong>8</strong>
+                        </div>
+
+                        <div class="summary-item">
+                            <span><i class="bi bi-pass"></i>
+                                Gate Pass Requests</span>
+                            <strong>5</strong>
+                        </div>
+
+                        <div class="summary-item">
+                            <span><i class="bi bi-file-earmark-check"></i>
+                                Documents to Verify</span>
+                            <strong>6</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Recent Students -->
+                <div class="content-card table-card" id="students">
+
+                    <div class="card-heading">
+                        <div>
+                            <h5>Recent Students</h5>
+                            <small>Recently registered students</small>
+                        </div>
+
+                        <button class="btn btn-outline-primary btn-sm"
+                                onclick="showSection('students')">
+                            View All
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Student ID</th>
+                                    <th>Room</th>
+                                    <th>Phone</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="studentTable">
+                                <tr>
+                                    <td>Rahul Sharma</td>
+                                    <td>STU001</td>
+                                    <td>101</td>
+                                    <td>9876543210</td>
+                                    <td><span class="status active">Active</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Amit Patel</td>
+                                    <td>STU002</td>
+                                    <td>102</td>
+                                    <td>9876543211</td>
+                                    <td><span class="status active">Active</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Priya Shah</td>
+                                    <td>STU003</td>
+                                    <td>105</td>
+                                    <td>9876543212</td>
+                                    <td><span class="status pending">Pending</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Karan Mehta</td>
+                                    <td>STU004</td>
+                                    <td>108</td>
+                                    <td>9876543213</td>
+                                    <td><span class="status active">Active</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <!-- Recent Payments -->
+                <div class="content-card table-card" id="payments">
+
+                    <div class="card-heading">
+                        <div>
+                            <h5>Recent Payments</h5>
+                            <small>Latest hostel fee transactions</small>
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm"
+                                onclick="showSection('payments')">
+                            View All
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Transaction ID</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>Rahul Sharma</td>
+                                    <td>TXN1001</td>
+                                    <td>₹5,000</td>
+                                    <td>06 Dec 2026</td>
+                                    <td><span class="status active">Paid</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Amit Patel</td>
+                                    <td>TXN1002</td>
+                                    <td>₹5,000</td>
+                                    <td>05 Dec 2026</td>
+                                    <td><span class="status active">Paid</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Priya Shah</td>
+                                    <td>TXN1003</td>
+                                    <td>₹5,000</td>
+                                    <td>04 Dec 2026</td>
+                                    <td><span class="status pending">Pending</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <!-- Complaints and Gate Pass -->
+                <div class="dashboard-grid">
+
+                    <div class="content-card" id="complaints">
+
+                        <div class="card-heading">
+                            <h5>Recent Complaints</h5>
+                            <span class="badge bg-danger">3 Urgent</span>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon red-bg">
+                                <i class="bi bi-droplet"></i>
+                            </div>
+                            <div class="activity-details">
+                                <strong>Water supply issue</strong>
+                                <small>Rahul Sharma · Room 101</small>
+                            </div>
+                            <span class="status pending">Pending</span>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon orange-bg">
+                                <i class="bi bi-lightbulb"></i>
+                            </div>
+                            <div class="activity-details">
+                                <strong>Electricity issue</strong>
+                                <small>Amit Patel · Room 102</small>
+                            </div>
+                            <span class="status pending">Pending</span>
+                        </div>
+
+                    </div>
+
+                    <div class="content-card" id="gatepasses">
+
+                        <div class="card-heading">
+                            <h5>Gate Pass Requests</h5>
+                            <span class="badge bg-warning text-dark">5 New</span>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon blue-bg">
+                                <i class="bi bi-person-walking"></i>
+                            </div>
+                            <div class="activity-details">
+                                <strong>Rahul Sharma</strong>
+                                <small>Family visit</small>
+                            </div>
+                            <button class="btn btn-sm btn-success"
+                                    onclick="approveRequest(this)">
+                                Approve
+                            </button>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon blue-bg">
+                                <i class="bi bi-person-walking"></i>
+                            </div>
+                            <div class="activity-details">
+                                <strong>Amit Patel</strong>
+                                <small>Personal work</small>
+                            </div>
+                            <button class="btn btn-sm btn-success"
+                                    onclick="approveRequest(this)">
+                                Approve
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Other navigation sections -->
+            <section id="rooms" class="page-section hidden-section">
+                <div class="content-card">
+                    <h4>Room Management</h4>
+                    <p>Manage hostel rooms and bed allocations.</p>
+                    <p>Coming soon: Room and bed management module.</p>
+                </div>
+            </section>
+
+            <section id="mess" class="page-section hidden-section">
+                <div class="content-card">
+                    <h4>Mess Menu</h4>
+                    <p>Manage daily breakfast, lunch and dinner menus.</p>
+                </div>
+            </section>
+
+            <section id="notifications" class="page-section hidden-section">
+                <div class="content-card">
+                    <h4>Notifications</h4>
+                    <p>You have pending complaints and gate pass requests.</p>
+                </div>
+            </section>
+
+            <section id="settings" class="page-section hidden-section">
+                <div class="content-card">
+                    <h4>Settings</h4>
+                    <p>Owner account settings will appear here.</p>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="footer">
+            © 2026 Roomio. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JS -->
+<script src="{% static 'js/owner.js' %}"></script>
+
+</body>
+</html>

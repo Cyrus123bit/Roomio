@@ -21,4 +21,6 @@ from . import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
+    path('owner/dashboard/', views.owner_dashboard,
+         name='owner_dashboard'),
 ]
