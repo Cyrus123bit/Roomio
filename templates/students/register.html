@@ -1,0 +1,203 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Roomio | Student Registration</title>
+
+    <!-- Authentication CSS -->
+    <link rel="stylesheet" href="{% static 'css/student_auth.css' %}">
+
+    <!-- Registration CSS -->
+    <link rel="stylesheet" href="{% static 'css/student_register.css' %}">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+
+    <div class="auth-wrapper">
+
+        <!-- LEFT BRAND PANEL -->
+
+        <section class="auth-brand-panel">
+
+            <a href="{% url 'choose_login' %}" class="brand">
+
+                <span class="brand-icon">
+                    <i class="bi bi-buildings"></i>
+                </span>
+
+                Roomio
+
+            </a>
+
+
+            <div class="brand-content">
+
+                <span class="brand-tag">
+                    YOUR SPACE, YOUR COMFORT
+                </span>
+
+                <h1>
+                    Find your place.
+                    <br>
+                    Feel at home.
+                </h1>
+
+                <p>
+                    Join Roomio and experience a smarter,
+                    simpler and more comfortable hostel
+                    living experience.
+                </p>
+
+
+                <div class="brand-features">
+
+                    <div class="brand-feature">
+                        <i class="bi bi-house-check"></i>
+                        <span>Find comfortable rooms</span>
+                    </div>
+
+                    <div class="brand-feature">
+                        <i class="bi bi-calendar-check"></i>
+                        <span>Manage your bookings</span>
+                    </div>
+
+                    <div class="brand-feature">
+                        <i class="bi bi-credit-card"></i>
+                        <span>Track your payments</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="brand-footer">
+                © 2026 Roomio. All rights reserved.
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT REGISTRATION PANEL -->
+
+        <section class="auth-form-panel">
+
+            <div class="register-container">
+
+                <div class="form-heading">
+
+                    <span class="form-tag">
+                        STUDENT PORTAL
+                    </span>
+
+                    <h2>Create your account</h2>
+
+                    <p>
+                        Enter your details to get started with Roomio.
+                    </p>
+
+                </div>
+
+
+                <!-- DJANGO MESSAGES -->
+
+                {% if messages %}
+
+                {% for message in messages %}
+
+                <div class="alert-message">
+                    {{ message }}
+                </div>
+
+                {% endfor %}
+
+                {% endif %}
+
+
+                <!-- REGISTRATION FORM -->
+
+                <form method="POST" id="registrationForm" class="register-form">
+
+                    {% csrf_token %}
+
+
+                    {% if form.non_field_errors %}
+
+                    <div class="form-errors">
+
+                        {% for error in form.non_field_errors %}
+
+                        <p>{{ error }}</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% endif %}
+
+
+                    {{ form.as_p }}
+
+
+                    <button type="submit" class="register-btn" id="registerButton">
+
+                        <span>Create Account</span>
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+
+                <!-- LOGIN LINK -->
+
+                <div class="login-link">
+
+                    Already have an account?
+
+                    <a href="{% url 'student_login' %}">
+                        Sign in
+                    </a>
+
+                </div>
+
+
+                <!-- PORTAL LINK -->
+
+                <div class="back-link">
+
+                    <a href="{% url 'choose_login' %}">
+
+                        <i class="bi bi-arrow-left"></i>
+
+                        Back to Portal
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- REGISTRATION JAVASCRIPT -->
+
+    <script src="{% static 'js/student_register.js' %}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,182 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Roomio | Choose Login</title>
+
+    <link rel="stylesheet" href="{% static 'css/choose_login.css' %}">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <a href="{% url 'choose_login' %}" class="brand">
+            <span class="brand-icon">
+                <i class="bi bi-buildings"></i>
+            </span>
+            Roomio
+        </a>
+
+    </nav>
+
+
+    <!-- Main Content -->
+    <main class="main-container">
+
+        <!-- Introduction -->
+        <section class="intro">
+
+            <span class="eyebrow">WELCOME TO ROOMIO</span>
+
+            <h1>
+                One place. Two ways to<br>
+                make life easier.
+            </h1>
+
+            <p>
+                Choose how you want to access Roomio.
+                Your hostel experience starts here.
+            </p>
+
+        </section>
+
+
+        <!-- Login Options -->
+        <section class="portal-container">
+
+            <!-- Student Portal -->
+            <div class="portal-card">
+
+                <div class="portal-icon student-icon">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+
+                <span class="portal-label">FOR STUDENTS</span>
+
+                <h2>Student Portal</h2>
+
+                <p>
+                    Find your space, manage your stay,
+                    track payments and stay connected
+                    with your hostel.
+                </p>
+
+                <ul>
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Browse available rooms
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Manage bookings and payments
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Raise complaints and requests
+                    </li>
+                </ul>
+
+                <a href="{% url 'student_login' %}" class="portal-button student-button">
+
+                    Student Login
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+                <div class="register-link">
+
+                    Don't have an account?
+
+                    <a href="{% url 'register_student' %}">
+                        Register here
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Owner Portal -->
+            <div class="portal-card">
+
+                <div class="portal-icon owner-icon">
+                    <i class="bi bi-building-fill"></i>
+                </div>
+
+                <span class="portal-label">FOR PROPERTY OWNERS</span>
+
+                <h2>Owner Portal</h2>
+
+                <p>
+                    Manage your hostel, monitor students
+                    and handle property operations
+                    in one place.
+                </p>
+
+                <ul>
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Manage rooms and properties
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Handle booking requests
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Monitor your operations
+                    </li>
+                </ul>
+
+                <!-- Temporary link until Owner URLs are connected -->
+                <a href="#" class="portal-button owner-button" title="Owner login will be available soon">
+
+                    Owner Login
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+                <div class="register-link">
+
+                    New property owner?
+
+                    <a href="#" title="Owner registration will be available soon">
+                        Register your property
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+
+            <p>
+                © 2026 Roomio. Making hostel living simpler.
+            </p>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

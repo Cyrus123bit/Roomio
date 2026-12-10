@@ -1,0 +1,266 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roomio | Student Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/student_dashboard.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon"><i class="bi bi-buildings"></i></div>
+                <span>roomio</span>
+            </div>
+
+            <div class="sidebar-label">MENU</div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active">
+                    <i class="bi bi-grid"></i>
+                    <span>Overview</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <i class="bi bi-person"></i>
+                    <span>My Profile</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <i class="bi bi-door-open"></i>
+                    <span>Browse Rooms</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <i class="bi bi-calendar-check"></i>
+                    <span>My Bookings</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <i class="bi bi-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <i class="bi bi-chat-left-text"></i>
+                    <span>Complaints</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <i class="bi bi-pass"></i>
+                    <span>Gate Pass</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="help-card">
+                    <i class="bi bi-headset"></i>
+                    <h4>Need Help?</h4>
+                    <p>We're here to help you.</p>
+                </div>
+
+                <form method="POST" action="{% url 'student_logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">
+                        <i class="bi bi-box-arrow-left"></i>
+                        Logout
+                    </button>
+                </form>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="topbar-title">
+                    <h3>Student Portal</h3>
+                    <p>Your accommodation, made simple.</p>
+                </div>
+
+                <div class="topbar-profile">
+                    <div class="avatar">
+                        {{ student.full_name|first|upper }}
+                    </div>
+                    <div>
+                        <h4>{{ student.full_name }}</h4>
+                        <span>Student</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <section class="content-area">
+
+                <div class="welcome-section">
+                    <div>
+                        <span class="eyebrow">STUDENT DASHBOARD</span>
+                        <h1>Welcome back, {{ student.full_name }}!</h1>
+                        <p>Here's an overview of your Roomio account.</p>
+                    </div>
+
+                    <div class="welcome-icon">
+                        <i class="bi bi-house-heart"></i>
+                    </div>
+                </div>
+
+                <!-- Overview Cards -->
+                <div class="section-heading">
+                    <h2>Overview</h2>
+                    <span>Your account at a glance</span>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="bi bi-person-check"></i>
+                        </div>
+                        <div>
+                            <p>Account Status</p>
+                            <h3>Active</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <div>
+                            <p>College</p>
+                            <h3 class="small-value">{{ student.college_name }}</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="bi bi-calendar3"></i>
+                        </div>
+                        <div>
+                            <p>Member Since</p>
+                            <h3>{{ student.created_at|date:"M Y" }}</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Profile and Quick Actions -->
+                <div class="dashboard-grid">
+
+                    <div class="panel profile-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Personal Information</h2>
+                                <p>Your registered details</p>
+                            </div>
+                            <i class="bi bi-person-vcard"></i>
+                        </div>
+
+                        <div class="profile-details">
+
+                            <div class="detail-item">
+                                <span>Full Name</span>
+                                <strong>{{ student.full_name }}</strong>
+                            </div>
+
+                            <div class="detail-item">
+                                <span>Email Address</span>
+                                <strong>{{ student.email }}</strong>
+                            </div>
+
+                            <div class="detail-item">
+                                <span>Phone Number</span>
+                                <strong>{{ student.phone }}</strong>
+                            </div>
+
+                            <div class="detail-item">
+                                <span>College</span>
+                                <strong>{{ student.college_name }}</strong>
+                            </div>
+
+                            <div class="detail-item">
+                                <span>Address</span>
+                                <strong>{{ student.address }}</strong>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="panel actions-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Quick Actions</h2>
+                                <p>Shortcuts to your services</p>
+                            </div>
+                            <i class="bi bi-lightning-charge"></i>
+                        </div>
+
+                        <div class="action-list">
+                            <a href="#" class="action-item">
+                                <div class="action-icon">
+                                    <i class="bi bi-search"></i>
+                                </div>
+                                <div>
+                                    <h4>Explore Rooms</h4>
+                                    <p>Find your perfect accommodation</p>
+                                </div>
+                                <i class="bi bi-arrow-up-right"></i>
+                            </a>
+
+                            <a href="#" class="action-item">
+                                <div class="action-icon">
+                                    <i class="bi bi-calendar-check"></i>
+                                </div>
+                                <div>
+                                    <h4>My Bookings</h4>
+                                    <p>Check your booking requests</p>
+                                </div>
+                                <i class="bi bi-arrow-up-right"></i>
+                            </a>
+
+                            <a href="#" class="action-item">
+                                <div class="action-icon">
+                                    <i class="bi bi-chat-dots"></i>
+                                </div>
+                                <div>
+                                    <h4>Raise a Complaint</h4>
+                                    <p>Get assistance when needed</p>
+                                </div>
+                                <i class="bi bi-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <footer class="dashboard-footer">
+                    © 2026 Roomio. Made for better student living.
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="{% static 'js/student_dashboard.js' %}"></script>
+
+</body>
+
+</html>
