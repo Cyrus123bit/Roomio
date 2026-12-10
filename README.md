@@ -1,2 +1,2 @@
 # Roomio
-Hostel Management System:- Built for students and the owner .
+Hostel Management System:- Built for hostel students and the owner .
