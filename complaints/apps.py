@@ -1,5 +1,6 @@
 from django.apps import AppConfig
 
 
-class ComplainsConfig(AppConfig):
-    name = 'complains'
+class ComplaintsConfig(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'complaints'

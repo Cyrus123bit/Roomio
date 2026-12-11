@@ -1,18 +1,47 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <title>Roomio | Success</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Successful | Roomio</title>
+
+    <link rel="stylesheet" href="{% static 'css/student_register.css' %}">
 </head>
 
 <body>
 
-    <h1>Registration Successful!</h1>
+    <div class="success-page">
 
-    <p>Your Roomio student account has been created.</p>
+        <div class="success-card">
 
-    <a href="/students/register/">Register Another Student</a>
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <span class="success-eyebrow">ROOMIO STUDENT PORTAL</span>
+
+            <h1>Registration Successful!</h1>
+
+            <p>
+                Your Roomio student account has been created successfully.
+                You can now log in using your username and password.
+            </p>
+
+            <a href="{% url 'student_login' %}" class="success-btn">
+                Go to Student Login →
+            </a>
+
+            <a href="{% url 'register_student' %}" class="success-link">
+                Register Another Student
+            </a>
+
+        </div>
+
+    </div>
 
 </body>
 

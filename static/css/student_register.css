@@ -1,392 +1,408 @@
-/* =================================
-   ROOMIO STUDENT REGISTRATION
-================================= */
+/* ==============================
+   GLOBAL STYLING
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6fb;
+    color: #263248;
+}
+
+.auth-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+
+/* ==============================
+   LEFT BRAND PANEL
+================================ */
+
+.auth-brand-panel {
+    width: 48%;
+    background: #172b4d;
+    color: white;
+    padding: 42px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    text-decoration: none;
+    color: white;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.brand-icon {
+    font-size: 27px;
+}
+
+.brand-content {
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+.brand-tagline {
+    display: inline-block;
+    color: #a9c5f5;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+}
+
+.brand-content h1 {
+    font-size: clamp(36px, 4vw, 52px);
+    line-height: 1.2;
+    font-weight: 750;
+    margin-bottom: 22px;
+}
+
+.brand-content p {
+    color: #c3d0e4;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 440px;
+}
+
+.brand-footer {
+    color: #a9b8ce;
+    font-size: 12px;
+}
+
+
+/* ==============================
+   RIGHT FORM PANEL
+================================ */
 
 .auth-form-panel {
-    align-items: flex-start;
-    overflow-y: auto;
-    padding: 45px 30px;
+    width: 52%;
+    min-height: 100vh;
+    padding: 55px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f8fc;
 }
 
 .register-container {
     width: 100%;
-    max-width: 520px;
+    max-width: 480px;
     margin: auto;
 }
 
-/* HEADING */
+
+/* ==============================
+   FORM HEADING
+================================ */
 
 .form-heading {
     margin-bottom: 28px;
 }
 
-.form-tag {
+.form-eyebrow {
+    display: inline-block;
     color: #377dff;
     font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
 }
 
 .form-heading h2 {
-    color: #172b4d;
     font-size: 30px;
-    font-weight: 800;
-    margin: 12px 0 8px;
-    letter-spacing: -1px;
+    color: #172b4d;
+    font-weight: 750;
+    margin-bottom: 9px;
 }
 
 .form-heading p {
-    color: #8490a5;
-    font-size: 13px;
-    line-height: 1.7;
+    color: #8792a5;
+    font-size: 14px;
+    line-height: 1.6;
 }
 
-/* FORM */
 
-.register-form {
+/* ==============================
+   FORM FIELDS
+================================ */
+
+form {
     width: 100%;
 }
 
-.register-form p {
+.form-group {
+    display: flex;
+    flex-direction: column;
     margin-bottom: 17px;
-    position: relative;
 }
 
-.register-form label {
-    display: block;
-    color: #34415a;
-    font-size: 12px;
-    font-weight: 700;
+.form-group label {
+    color: #344258;
+    font-size: 13px;
+    font-weight: 650;
     margin-bottom: 8px;
 }
 
-.register-form input,
-.register-form textarea,
-.register-form select {
-    display: block;
+.form-group input,
+.form-group textarea {
     width: 100%;
-    min-height: 46px;
     padding: 12px 14px;
-    border: 1px solid #e2e7ef;
-    border-radius: 9px;
-    outline: none;
-    background: #ffffff;
+    border: 1px solid #dce2ec;
+    border-radius: 8px;
+    background: white;
     color: #263248;
     font-family: inherit;
-    font-size: 13px;
-    transition: 0.25s ease;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
 }
 
-.register-form textarea {
+.form-group input {
+    min-height: 44px;
+}
+
+.form-group textarea {
     min-height: 85px;
     resize: vertical;
 }
 
-.register-form input:focus,
-.register-form textarea:focus,
-.register-form select:focus {
+.form-group input:focus,
+.form-group textarea:focus {
     border-color: #377dff;
-    background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(55, 125, 255, 0.09);
+    box-shadow: 0 0 0 3px rgba(55, 125, 255, 0.10);
 }
 
-.register-form input::placeholder,
-.register-form textarea::placeholder {
-    color: #aab3c2;
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #aab3c1;
 }
 
-/* PASSWORD TOGGLE */
 
-.password-toggle {
-    position: absolute;
-    right: 13px;
-    bottom: 13px;
-    border: none;
-    background: transparent;
-    color: #8490a5;
-    cursor: pointer;
-    font-size: 16px;
-}
+/* ==============================
+   ERRORS AND MESSAGES
+================================ */
 
-.password-toggle:hover {
-    color: #377dff;
-}
-
-/* HELP TEXT */
-
-.register-form .helptext {
-    display: block;
-    color: #929daf;
-    font-size: 10px;
-    line-height: 1.6;
-    margin-top: 7px;
-}
-
-/* ERRORS */
-
-.register-form .errorlist {
-    list-style: none;
-    color: #dc5151;
-    font-size: 11px;
-    margin: 7px 0;
-    padding: 0;
-}
-
-.register-form input[aria-invalid="true"] {
-    border-color: #dc5151;
-}
-
-/* PASSWORD STRENGTH */
-
-.password-strength {
-    height: 5px;
-    width: 100%;
-    background: #e9edf4;
-    border-radius: 10px;
-    margin-top: 9px;
-    overflow: hidden;
-}
-
-.password-strength-fill {
-    height: 100%;
-    width: 0;
-    background: #dc5151;
-    border-radius: 10px;
-    transition: 0.3s ease;
-}
-
-.password-strength-text {
-    display: block;
-    font-size: 10px;
-    color: #8490a5;
+.error {
+    color: #dc3545;
+    font-size: 12px;
     margin-top: 6px;
 }
 
-/* REGISTER BUTTON */
-
-.register-btn {
-    width: 100%;
-    height: 49px;
-    border: none;
-    border-radius: 9px;
-    background: #377dff;
-    color: white;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 12px;
-    transition: 0.25s ease;
-}
-
-.register-btn:hover {
-    background: #2465df;
-    transform: translateY(-2px);
-}
-
-.register-btn i {
-    transition: 0.25s;
-}
-
-.register-btn:hover i {
-    transform: translateX(5px);
-}
-
-/* LOGIN LINK */
-
-.login-link {
-    text-align: center;
-    color: #8490a5;
-    font-size: 12px;
-    margin-top: 23px;
-}
-
-.login-link a {
-    color: #377dff;
-    font-weight: 700;
-    text-decoration: none;
-    margin-left: 3px;
-}
-
-.login-link a:hover {
-    text-decoration: underline;
-}
-
-/* BACK LINK */
-
-.back-link {
-    text-align: center;
-    margin-top: 22px;
-}
-
-.back-link a {
-    color: #8490a5;
-    font-size: 11px;
-    text-decoration: none;
-}
-
-.back-link a:hover {
-    color: #377dff;
-}
-
-/* DJANGO MESSAGES */
-
-.alert-message,
-.form-errors {
-    padding: 12px 15px;
-    background: #fff0f0;
-    color: #c03945;
+.alert {
+    padding: 12px 14px;
     border-radius: 8px;
-    font-size: 12px;
+    background: #fff0f0;
+    color: #c62828;
+    font-size: 13px;
     margin-bottom: 18px;
 }
 
-.form-errors p {
-    margin-bottom: 5px;
+
+/* ==============================
+   SUBMIT BUTTON
+================================ */
+
+.submit-btn {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #377dff;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
 }
 
-/* RESPONSIVE */
+.submit-btn:hover {
+    background: #2466df;
+    transform: translateY(-1px);
+}
 
-@media(max-width: 900px) {
+.submit-btn i {
+    margin-left: 8px;
+}
+
+
+/* ==============================
+   LOGIN LINK
+================================ */
+
+.form-bottom {
+    margin-top: 25px;
+    text-align: center;
+    color: #7e899b;
+    font-size: 13px;
+}
+
+.form-bottom a {
+    color: #377dff;
+    text-decoration: none;
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+.form-bottom a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==============================
+   SUCCESS PAGE
+================================ */
+
+.success-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: #f4f6fb;
+}
+
+.success-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 45px 38px;
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(23, 43, 77, 0.08);
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e6f7ed;
+    color: #20a45a;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.success-eyebrow {
+    color: #377dff;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+}
+
+.success-card h1 {
+    color: #172b4d;
+    font-size: 27px;
+    margin: 14px 0;
+}
+
+.success-card p {
+    color: #7e899b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 27px;
+}
+
+.success-btn {
+    display: block;
+    padding: 14px;
+    border-radius: 8px;
+    background: #377dff;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.success-btn:hover {
+    background: #2466df;
+}
+
+.success-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #377dff;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 900px) {
+
+    .auth-brand-panel {
+        width: 40%;
+        padding: 35px 28px;
+    }
+
+    .auth-form-panel {
+        width: 60%;
+        padding: 40px 25px;
+    }
+
+    .brand-content h1 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .auth-wrapper {
+        flex-direction: column;
+    }
+
+    .auth-brand-panel {
+        width: 100%;
+        min-height: 260px;
+        padding: 28px;
+    }
+
+    .brand-content {
+        margin: 45px 0 15px;
+    }
+
+    .brand-content h1 {
+        font-size: 32px;
+    }
+
+    .brand-footer {
+        display: none;
+    }
 
     .auth-form-panel {
         width: 100%;
-        min-height: 100vh;
-        padding: 35px 20px;
-    }
-
-    .register-container {
-        max-width: 500px;
-    }
-}
-
-@media(max-width: 480px) {
-
-    .auth-form-panel {
-        padding: 30px 18px;
+        min-height: auto;
+        padding: 40px 22px;
     }
 
     .form-heading h2 {
         font-size: 26px;
     }
 
-    .register-form input,
-    .register-form textarea {
-        font-size: 12px;
-    }
-}
-
-/* =================================
-   FIX: ROOMIO REGISTRATION LAYOUT
-================================= */
-
-body {
-    margin: 0;
-    background: #f4f6fb;
-    font-family: 'DM Sans', 'Segoe UI', sans-serif;
-}
-
-.auth-wrapper {
-    width: 100%;
-    min-height: 100vh;
-    display: grid !important;
-    grid-template-columns: 1.1fr 0.9fr !important;
-}
-
-/* LEFT NAVY PANEL */
-
-.auth-brand-panel {
-    display: flex !important;
-    flex-direction: column;
-    justify-content: space-between;
-    background: #172b4d !important;
-    color: white;
-    padding: 45px 55px;
-    min-height: 100vh;
-    position: relative;
-    overflow: hidden;
-}
-
-.auth-brand-panel .brand {
-    color: white;
-    text-decoration: none;
-    font-size: 24px;
-    font-weight: 800;
-}
-
-.brand-content {
-    max-width: 500px;
-}
-
-.brand-content h1 {
-    color: white;
-    font-size: 48px;
-    line-height: 1.2;
-    margin: 20px 0;
-}
-
-.brand-content p {
-    color: #bdc9db;
-    line-height: 1.8;
-}
-
-.brand-features {
-    margin-top: 30px;
-}
-
-.brand-feature {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    margin: 18px 0;
-    color: white;
-}
-
-.brand-feature i {
-    color: #78a9ff;
-    font-size: 20px;
-}
-
-.brand-footer {
-    color: #aab8cf;
-    font-size: 12px;
-}
-
-/* RIGHT FORM PANEL */
-
-.auth-form-panel {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    background: #f4f6fb;
-    padding: 45px 35px;
-    min-height: 100vh;
-    overflow-y: auto;
-}
-
-.register-container {
-    width: 100%;
-    max-width: 520px;
-    margin: auto;
-}
-
-/* MOBILE */
-
-@media(max-width: 900px) {
-    .auth-wrapper {
-        grid-template-columns: 1fr !important;
-    }
-
-    .auth-brand-panel {
-        display: none !important;
-    }
-
-    .auth-form-panel {
-        min-height: 100vh;
-        padding: 30px 20px;
+    .success-card {
+        padding: 35px 22px;
     }
 }

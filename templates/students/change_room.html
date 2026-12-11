@@ -1,0 +1,242 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Roomio | Change Room</title>
+
+    <link rel="stylesheet" href="{% static 'css/student_room.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <div class="room-page">
+
+        <header class="room-header">
+
+            <a href="{% url 'my_room' %}" class="back-link">
+                <i class="bi bi-arrow-left"></i> My Room
+            </a>
+
+            <div class="brand">
+                <i class="bi bi-buildings"></i>
+                roomio
+            </div>
+
+        </header>
+
+        <main class="room-content">
+
+            <div class="page-heading">
+                <span class="eyebrow">ACCOMMODATION SERVICES</span>
+                <h1>Change Room</h1>
+                <p>Submit a request to move to another hostel room.</p>
+            </div>
+
+            <!-- Django Messages -->
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="message-box {{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
+
+            <!-- Current Room -->
+
+            <div class="current-room-box">
+
+                <div class="current-room-icon">
+                    <i class="bi bi-door-open"></i>
+                </div>
+
+                <div>
+                    <span>CURRENTLY ASSIGNED ROOM</span>
+                    <h3>Room {{ student.assigned_room.room_number }}</h3>
+                    <p>{{ student.assigned_room.get_room_type_display }}</p>
+                </div>
+
+            </div>
+
+
+            <!-- Pending Request -->
+
+            {% if pending_request %}
+
+            <div class="pending-box">
+
+                <div class="status-heading">
+                    <i class="bi bi-clock-history"></i>
+                    <h3>Request Under Review</h3>
+                </div>
+
+                <p>
+                    You already have a pending room change request.
+                    Please wait until hostel management reviews it.
+                </p>
+
+                <div class="request-info">
+                    <p>
+                        <strong>Requested Room:</strong>
+                        Room {{ pending_request.requested_room.room_number }}
+                    </p>
+
+                    <p>
+                        <strong>Reason:</strong>
+                        {{ pending_request.get_reason_display }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span class="status pending">Pending</span>
+                    </p>
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <!-- Room Change Form -->
+
+            <div class="form-card">
+
+                <div class="form-heading">
+                    <h2>Room Change Request</h2>
+                    <p>Provide the details below to submit your request.</p>
+                </div>
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="form-group">
+
+                        <label for="{{ form.requested_room.id_for_label }}">
+                            Select New Room
+                        </label>
+
+                        {{ form.requested_room }}
+
+                        {% if form.requested_room.errors %}
+                        <div class="field-error">
+                            {{ form.requested_room.errors }}
+                        </div>
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="{{ form.reason.id_for_label }}">
+                            Reason for Changing Room
+                        </label>
+
+                        {{ form.reason }}
+
+                        {% if form.reason.errors %}
+                        <div class="field-error">
+                            {{ form.reason.errors }}
+                        </div>
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="{{ form.explanation.id_for_label }}">
+                            Detailed Explanation
+                        </label>
+
+                        {{ form.explanation }}
+
+                        {% if form.explanation.errors %}
+                        <div class="field-error">
+                            {{ form.explanation.errors }}
+                        </div>
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="request-warning">
+                        <i class="bi bi-info-circle"></i>
+
+                        <p>
+                            Your current room will not change immediately.
+                            The new room will be assigned only after approval
+                            from hostel management.
+                        </p>
+                    </div>
+
+
+                    <button type="submit" class="primary-btn submit-btn">
+                        Submit Request
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- Latest Request Status -->
+
+            {% if latest_request and not pending_request %}
+
+            <div class="previous-request">
+
+                <h3>Latest Room Change Request</h3>
+
+                <p>
+                    <strong>Requested Room:</strong>
+                    Room {{ latest_request.requested_room.room_number }}
+                </p>
+
+                <p>
+                    <strong>Reason:</strong>
+                    {{ latest_request.get_reason_display }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+
+                    {% if latest_request.status == 'approved' %}
+                    <span class="status approved">Approved</span>
+
+                    {% elif latest_request.status == 'rejected' %}
+                    <span class="status rejected">Rejected</span>
+
+                    {% else %}
+                    <span class="status pending">Pending</span>
+                    {% endif %}
+
+                </p>
+
+                {% if latest_request.owner_response %}
+                <p>
+                    <strong>Owner Response:</strong>
+                    {{ latest_request.owner_response }}
+                </p>
+                {% endif %}
+
+            </div>
+
+            {% endif %}
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

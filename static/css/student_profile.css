@@ -1,0 +1,306 @@
+/* ==============================
+   GLOBAL
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #263248;
+    background: #f4f6fb;
+}
+
+
+/* ==============================
+   PAGE
+================================ */
+
+.profile-page {
+    min-height: 100vh;
+    background: #f4f6fb;
+}
+
+
+/* ==============================
+   TOPBAR
+================================ */
+
+.profile-topbar {
+    height: 75px;
+    padding: 0 7%;
+    background: white;
+    border-bottom: 1px solid #e8edf5;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #65728a;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    color: #377dff;
+}
+
+.back-link i {
+    margin-right: 6px;
+}
+
+.profile-brand {
+    color: #172b4d;
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.profile-brand i {
+    color: #377dff;
+}
+
+
+/* ==============================
+   MAIN CONTENT
+================================ */
+
+.profile-container {
+    width: 90%;
+    max-width: 900px;
+    margin: 55px auto;
+}
+
+.profile-heading {
+    margin-bottom: 28px;
+}
+
+.profile-heading .eyebrow {
+    color: #377dff;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+}
+
+.profile-heading h1 {
+    color: #172b4d;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.profile-heading p {
+    color: #8792a5;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   PROFILE CARD
+================================ */
+
+.profile-card {
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    padding: 35px;
+
+    box-shadow: 0 8px 30px rgba(23, 43, 77, 0.04);
+}
+
+.profile-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+
+    border-bottom: 1px solid #edf0f5;
+}
+
+.profile-avatar {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #eaf1ff;
+    color: #377dff;
+
+    font-size: 24px;
+    font-weight: 750;
+}
+
+.profile-card-header h2 {
+    color: #172b4d;
+    font-size: 19px;
+}
+
+.profile-card-header p {
+    color: #8792a5;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+
+/* ==============================
+   FORM
+================================ */
+
+.profile-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 23px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.profile-field label {
+    color: #344258;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.profile-field input,
+.profile-field textarea {
+    width: 100%;
+    padding: 13px 14px;
+
+    border: 1px solid #dce2ec;
+    border-radius: 8px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    color: #263248;
+    background: white;
+}
+
+.profile-field input:focus,
+.profile-field textarea:focus {
+    border-color: #377dff;
+    box-shadow: 0 0 0 3px rgba(55, 125, 255, 0.10);
+}
+
+.profile-field textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* ==============================
+   BUTTONS
+================================ */
+
+.profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    margin-top: 30px;
+    padding-top: 25px;
+
+    border-top: 1px solid #edf0f5;
+}
+
+.cancel-btn,
+.save-btn {
+    padding: 12px 20px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    color: #65728a;
+    background: #f1f3f7;
+}
+
+.save-btn {
+    border: none;
+    background: #377dff;
+    color: white;
+}
+
+.save-btn:hover {
+    background: #2466df;
+}
+
+
+/* ==============================
+   MESSAGES
+================================ */
+
+.profile-message {
+    padding: 13px 16px;
+    margin-bottom: 20px;
+
+    border-radius: 8px;
+
+    background: #e6f7ed;
+    color: #168348;
+
+    font-size: 13px;
+}
+
+.profile-errors {
+    color: #dc3545;
+    margin-bottom: 15px;
+}
+
+.profile-field ul.errorlist {
+    color: #dc3545;
+    font-size: 12px;
+    list-style: none;
+}
+
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 650px) {
+
+    .profile-container {
+        margin: 35px auto;
+    }
+
+    .profile-card {
+        padding: 23px 18px;
+    }
+
+    .profile-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .profile-topbar {
+        padding: 0 5%;
+    }
+
+}
