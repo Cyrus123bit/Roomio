@@ -1,23 +1,35 @@
 from django.contrib import admin
-from django.urls import include, path
-from owners.views import owner_dashboard as owners_dashboard
+from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
+
 from . import views
 
+
 urlpatterns = [
+
+    # Django Admin
     path('admin/', admin.site.urls),
 
-    # Primary Homepage
+    # Homepage - Student and Owner Login Selection
     path('', views.home, name='home'),
-    # Student URLs
+
+    # Student Module
     path('students/', include('students.urls')),
 
+    # Complaint Management Module
+    path('complaints/', include('complaints.urls')),
+
     # Owner Dashboard
-    path(
-        'owner/dashboard/',
-        owners_dashboard,
-        name='legacy_owner_dashboard',
-    ),
+    path('owner/dashboard/', views.owner_dashboard, name='owner_dashboard'),
 
     path('owners/', include('owners.urls')),
-
 ]
+
+
+# Media files configuration (uploaded complaint images)
+if settings.DEBUG:
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT
+    )
