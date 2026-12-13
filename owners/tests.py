@@ -45,6 +45,44 @@ class OwnerLoginNavigationTests(TestCase):
             200,
         )
 
+    def test_owner_dashboard_profile_option_shows_saved_property_details(self):
+        user = get_user_model().objects.create_user(username='owner-profile')
+        Owner.objects.create(
+            user=user,
+            full_name='Asha Owner',
+            email='asha@example.com',
+            phone='9876543210',
+            hostel_name='Roomio House',
+            hostel_address='12 Main Street',
+        )
+        self.client.force_login(user)
+
+        response = self.client.get(reverse('owner_dashboard'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'href="#profile"')
+        self.assertContains(response, 'Asha Owner')
+        self.assertContains(response, 'Roomio House')
+        self.assertContains(response, '12 Main Street')
+
+    def test_legacy_dashboard_url_uses_owner_profile_context(self):
+        user = get_user_model().objects.create_user(username='legacy-owner')
+        Owner.objects.create(
+            user=user,
+            full_name='Legacy Owner',
+            email='legacy@example.com',
+            phone='9876543210',
+            hostel_name='Legacy House',
+            hostel_address='34 Main Street',
+        )
+        self.client.force_login(user)
+
+        response = self.client.get(reverse('legacy_owner_dashboard'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Owner Profile')
+        self.assertContains(response, 'Legacy House')
+
 
 class OwnerRegistrationTests(TestCase):
     def test_owner_registration_page_loads(self):

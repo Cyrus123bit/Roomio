@@ -84,7 +84,8 @@ def owner_dashboard(request):
         messages.error(request, 'You are not authorized to access this page.')
         return redirect('owner_login')
 
-    return render(request, 'owner/dashboard.html')
+    owner = Owner.objects.filter(user=request.user).first()
+    return render(request, 'owner/dashboard.html', {'owner': owner})
 
 
 @login_required(login_url='owner_login')

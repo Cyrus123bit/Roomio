@@ -81,6 +81,11 @@
                 <span>Notifications</span>
             </a>
 
+            <a href="#profile" class="menu-link">
+                <i class="bi bi-person-circle"></i>
+                <span>Owner Profile</span>
+            </a>
+
         </nav>
 
         <div class="sidebar-bottom">
@@ -111,7 +116,9 @@
 
                 <div>
                     <h5 class="mb-0">Owner Dashboard</h5>
-                    <small class="text-muted">Welcome back, Manager!</small>
+                    <small class="text-muted">
+                        Welcome back, {{ owner.full_name|default:request.user.username }}!
+                    </small>
                 </div>
 
             </div>
@@ -131,10 +138,12 @@
                 </button>
 
                 <div class="profile">
-                    <div class="profile-avatar">M</div>
+                    <div class="profile-avatar">
+                        {{ owner.full_name|default:request.user.username|first|upper }}
+                    </div>
                     <div class="profile-info">
-                        <strong>Manager</strong>
-                        <small>Administrator</small>
+                        <strong>{{ owner.full_name|default:request.user.username }}</strong>
+                        <small>{{ owner.hostel_name|default:"Owner account" }}</small>
                     </div>
                 </div>
 
@@ -480,6 +489,61 @@
                 <div class="content-card">
                     <h4>Settings</h4>
                     <p>Owner account settings will appear here.</p>
+                </div>
+            </section>
+
+            <section id="profile" class="page-section hidden-section">
+                <div class="page-heading">
+                    <div>
+                        <h2>Owner Profile</h2>
+                        <p>Your account and property information.</p>
+                    </div>
+                </div>
+
+                <div class="content-card table-card">
+                    <div class="card-heading">
+                        <div>
+                            <h5>Profile details</h5>
+                            <small>Information associated with your owner account.</small>
+                        </div>
+                    </div>
+
+                    {% if not owner %}
+                        <div class="alert alert-info" role="status">
+                            No property profile is linked to this account yet.
+                        </div>
+                    {% endif %}
+
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Full name</th>
+                                    <td>{{ owner.full_name|default:request.user.username }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Username</th>
+                                    <td>{{ request.user.username }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Email</th>
+                                    <td>{{ owner.email|default:request.user.email|default:"Not provided" }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Phone</th>
+                                    <td>{{ owner.phone|default:"Not provided" }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Property</th>
+                                    <td>{{ owner.hostel_name|default:"Not provided" }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Property address</th>
+                                    <td>{{ owner.hostel_address|default:"Not provided" }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </section>
 

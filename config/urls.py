@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.urls import include, path
+from owners.views import owner_dashboard as owners_dashboard
 from . import views
 
 urlpatterns = [
@@ -11,7 +12,11 @@ urlpatterns = [
     path('students/', include('students.urls')),
 
     # Owner Dashboard
-    path('owner/dashboard/', views.owner_dashboard, name='owner_dashboard'),
+    path(
+        'owner/dashboard/',
+        owners_dashboard,
+        name='legacy_owner_dashboard',
+    ),
 
     path('owners/', include('owners.urls')),
 
