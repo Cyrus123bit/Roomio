@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Sign Up | Roomio</title>
+    <link rel="stylesheet" href="{% static 'css/student_register.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <section class="auth-brand-panel">
+            <a href="{% url 'home' %}" class="brand">
+                <span class="brand-icon"><i class="bi bi-buildings"></i></span>
+                Roomio
+            </a>
+            <div class="brand-content">
+                <span class="brand-tagline">ROOMIO PROPERTY PARTNERS</span>
+                <h1>Bring your property to Roomio.</h1>
+                <p>Create an owner account to manage your property and connect with residents.</p>
+            </div>
+            <div class="brand-footer">© 2026 Roomio. All rights reserved.</div>
+        </section>
+
+        <section class="auth-form-panel">
+            <div class="register-container">
+                <div class="form-heading">
+                    <span class="form-eyebrow">PROPERTY OWNER</span>
+                    <h2>Create your account</h2>
+                    <p>Enter your details and property information to get started.</p>
+                </div>
+
+                {% if form.non_field_errors %}
+                    <div class="alert">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="form-group">
+                            {{ field.label_tag }}
+                            {{ field }}
+                            {% for error in field.errors %}
+                                <small class="error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="submit-btn">Create Owner Account</button>
+                </form>
+
+                <div class="form-bottom">
+                    Already have an account?
+                    <a href="{% url 'owner_login' %}">Owner login</a>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

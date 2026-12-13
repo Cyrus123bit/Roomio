@@ -1,0 +1,323 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roomio | Room Change Requests</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #243047;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 25px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .filters a {
+            text-decoration: none;
+            padding: 10px 17px;
+            background: white;
+            color: #334155;
+            border-radius: 8px;
+        }
+
+        .filters a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .message {
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background: #e0f2fe;
+        }
+
+        .request-card {
+            background: white;
+            border-radius: 12px;
+            padding: 23px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.04);
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .request-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 22px 0;
+        }
+
+        .detail span {
+            display: block;
+            color: #8490a2;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .detail strong {
+            font-size: 14px;
+        }
+
+        .reason {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .status {
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .approved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dbe1ea;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 7px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .approve {
+            background: #16a34a;
+        }
+
+        .reject {
+            background: #dc2626;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+            color: #718096;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .request-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Room Change Requests</h1>
+    <p class="subtitle">
+        Review and manage student room change applications.
+    </p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="filters">
+        <a href="?status=pending"
+           class="{% if status_filter == 'pending' %}active{% endif %}">
+            Pending
+        </a>
+
+        <a href="?status=approved"
+           class="{% if status_filter == 'approved' %}active{% endif %}">
+            Approved
+        </a>
+
+        <a href="?status=rejected"
+           class="{% if status_filter == 'rejected' %}active{% endif %}">
+            Rejected
+        </a>
+
+        <a href="?status=all"
+           class="{% if status_filter == 'all' %}active{% endif %}">
+            All Requests
+        </a>
+    </div>
+
+    {% for item in requests %}
+
+        <div class="request-card">
+
+            <div class="request-header">
+                <div>
+                    <h3>{{ item.student.full_name }}</h3>
+                    <small>{{ item.student.email }}</small>
+                </div>
+
+                <span class="status {{ item.status }}">
+                    {{ item.get_status_display }}
+                </span>
+            </div>
+
+            <div class="request-details">
+
+                <div class="detail">
+                    <span>Current Room</span>
+                    <strong>{{ item.current_room.room_number }}</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Requested Room</span>
+                    <strong>{{ item.requested_room.room_number }}</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Reason</span>
+                    <strong>{{ item.get_reason_display }}</strong>
+                </div>
+
+                <div class="detail">
+                    <span>Request Date</span>
+                    <strong>{{ item.created_at|date:"d M Y, H:i" }}</strong>
+                </div>
+
+            </div>
+
+            <div class="reason">
+                <strong>Student Explanation:</strong>
+                <p>{{ item.explanation }}</p>
+            </div>
+
+            {% if item.status == 'pending' %}
+
+                <form method="POST"
+                      action="{% url 'approve_room_change' item.id %}">
+                    {% csrf_token %}
+
+                    <textarea name="owner_response"
+                              placeholder="Optional approval message..."
+                              rows="2"></textarea>
+
+                    <div class="actions">
+                        <button type="submit" class="approve">
+                            <i class="bi bi-check-circle"></i>
+                            Approve Request
+                        </button>
+                    </div>
+                </form>
+
+                <form method="POST"
+                      action="{% url 'reject_room_change' item.id %}">
+                    {% csrf_token %}
+
+                    <textarea name="owner_response"
+                              placeholder="Enter rejection reason (required)..."
+                              rows="2"
+                              required></textarea>
+
+                    <div class="actions">
+                        <button type="submit" class="reject">
+                            <i class="bi bi-x-circle"></i>
+                            Reject Request
+                        </button>
+                    </div>
+                </form>
+
+            {% else %}
+
+                <div class="reason">
+                    <strong>Owner Response:</strong>
+                    <p>{{ item.owner_response|default:"No response provided." }}</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty">
+            <i class="bi bi-inbox" style="font-size:35px"></i>
+            <h3>No Requests Found</h3>
+            <p>There are no requests in this category.</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

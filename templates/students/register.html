@@ -1,0 +1,258 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration | Roomio</title>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Student Registration CSS -->
+    <link rel="stylesheet" href="{% static 'css/student_register.css' %}">
+</head>
+
+<body>
+
+    <div class="auth-wrapper">
+
+        <!-- LEFT BRAND PANEL -->
+        <section class="auth-brand-panel">
+
+            <!-- Updated Homepage Link -->
+            <a href="{% url 'home' %}" class="brand">
+
+                <span class="brand-icon">
+                    <i class="bi bi-buildings"></i>
+                </span>
+
+                Roomio
+
+            </a>
+
+            <div class="brand-content">
+
+                <span class="brand-tagline">WELCOME TO ROOMIO</span>
+
+                <h1>
+                    Find your place.
+                    <br>
+                    Feel at home.
+                </h1>
+
+                <p>
+                    Join Roomio and experience a smarter, simpler
+                    and more comfortable hostel living experience.
+                </p>
+
+            </div>
+
+            <div class="brand-footer">
+                © 2026 Roomio. All rights reserved.
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT REGISTRATION PANEL -->
+        <section class="auth-form-panel">
+
+            <div class="register-container">
+
+                <div class="form-heading">
+
+                    <span class="form-eyebrow">STUDENT ACCOUNT</span>
+
+                    <h2>Create your account</h2>
+
+                    <p>
+                        Enter your details to get started with Roomio.
+                    </p>
+
+                </div>
+
+
+                <!-- Messages -->
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert">
+                    {{ message }}
+                </div>
+                {% endfor %}
+                {% endif %}
+
+
+                <!-- Registration Form -->
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                    <div class="alert">
+                        {{ form.non_field_errors }}
+                    </div>
+                    {% endif %}
+
+
+                    <!-- Username -->
+                    <div class="form-group">
+
+                        <label for="{{ form.username.id_for_label }}">
+                            Username
+                        </label>
+
+                        {{ form.username }}
+
+                        {% for error in form.username.errors %}
+                        <small class="error">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+
+                        <label for="{{ form.full_name.id_for_label }}">
+                            Full Name
+                        </label>
+
+                        {{ form.full_name }}
+
+                        {% for error in form.full_name.errors %}
+                        <small class="error">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Email -->
+                    <div class="form-group">
+
+                        <label for="{{ form.email.id_for_label }}">
+                            Email Address
+                        </label>
+
+                        {{ form.email }}
+
+                        {% for error in form.email.errors %}
+                        <small class="error">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Phone -->
+                    <div class="form-group">
+
+                        <label for="{{ form.phone.id_for_label }}">
+                            Phone Number
+                        </label>
+
+                        {{ form.phone }}
+
+                        {% for error in form.phone.errors %}
+                        <small class="error">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Address -->
+                    <div class="form-group">
+
+                        <label for="{{ form.address.id_for_label }}">
+                            Complete Address
+                        </label>
+
+                        {{ form.address }}
+
+                        {% for error in form.address.errors %}
+                        <small class="error">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- College -->
+                    <div class="form-group">
+
+                        <label for="{{ form.college_name.id_for_label }}">
+                            College Name
+                        </label>
+
+                        {{ form.college_name }}
+
+                        {% for error in form.college_name.errors %}
+                        <small class="error">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="form-group">
+
+                        <label for="{{ form.password1.id_for_label }}">
+                            Password
+                        </label>
+
+                        {{ form.password1 }}
+
+                        {% for error in form.password1.errors %}
+                        <small class="error">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Confirm Password -->
+                    <div class="form-group">
+
+                        <label for="{{ form.password2.id_for_label }}">
+                            Confirm Password
+                        </label>
+
+                        {{ form.password2 }}
+
+                        {% for error in form.password2.errors %}
+                        <small class="error">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn">
+                        Create Account
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                </form>
+
+
+                <!-- Login Link -->
+                <div class="form-bottom">
+
+                    Already have an account?
+
+                    <a href="{% url 'student_login' %}">
+                        Login
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+
+</html>
+```

@@ -1,0 +1,147 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Roomio | My Room</title>
+
+    <link rel="stylesheet" href="{% static 'css/student_room.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <div class="room-page">
+
+        <header class="room-header">
+
+            <a href="{% url 'student_dashboard' %}" class="back-link">
+                <i class="bi bi-arrow-left"></i> Dashboard
+            </a>
+
+            <div class="brand">
+                <i class="bi bi-buildings"></i>
+                roomio
+            </div>
+
+        </header>
+
+        <main class="room-content">
+
+            <div class="page-heading">
+                <span class="eyebrow">STUDENT ACCOMMODATION</span>
+                <h1>My Room</h1>
+                <p>View your currently assigned hostel accommodation.</p>
+            </div>
+
+            {% if student.assigned_room %}
+
+            <div class="room-card">
+
+                <div class="room-card-header">
+                    <div>
+                        <span class="room-label">YOUR CURRENT ROOM</span>
+                        <h2>Room {{ student.assigned_room.room_number }}</h2>
+                    </div>
+
+                    <div class="room-icon">
+                        <i class="bi bi-door-open"></i>
+                    </div>
+                </div>
+
+                <div class="room-details">
+
+                    <div class="room-detail">
+                        <span>Room Number</span>
+                        <strong>{{ student.assigned_room.room_number }}</strong>
+                    </div>
+
+                    <div class="room-detail">
+                        <span>Floor</span>
+                        <strong>{{ student.assigned_room.floor }}</strong>
+                    </div>
+
+                    <div class="room-detail">
+                        <span>Sharing Type</span>
+                        <strong>{{ student.assigned_room.get_room_type_display }}</strong>
+                    </div>
+
+                    <div class="room-detail">
+                        <span>Monthly Rent</span>
+                        <strong>₹{{ student.assigned_room.monthly_rent }}</strong>
+                    </div>
+
+                    <div class="room-detail">
+                        <span>Total Capacity</span>
+                        <strong>{{ student.assigned_room.total_capacity }} Students</strong>
+                    </div>
+
+                    <div class="room-detail">
+                        <span>Available Beds</span>
+                        <strong>{{ student.assigned_room.available_beds }}</strong>
+                    </div>
+
+                </div>
+
+                <div class="facilities">
+                    <h3><i class="bi bi-stars"></i> Room Facilities</h3>
+
+                    {% if student.assigned_room.facilities %}
+                    <p>{{ student.assigned_room.facilities }}</p>
+                    {% else %}
+                    <p>Room facilities information is not available yet.</p>
+                    {% endif %}
+                </div>
+
+                <div class="room-note">
+                    <i class="bi bi-info-circle"></i>
+                    <p>Your room assignment can only be changed after approval from hostel management.</p>
+                </div>
+
+            </div>
+
+            <div class="change-room-action">
+
+                <div>
+                    <h3>Want to change your room?</h3>
+                    <p>Submit a request explaining why you need a different room.</p>
+                </div>
+
+                <a href="{% url 'change_room' %}" class="primary-btn">
+                    Request Room Change
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-room">
+
+                <i class="bi bi-house-exclamation"></i>
+
+                <h2>No Room Assigned Yet</h2>
+
+                <p>
+                    Your hostel room has not been assigned yet.
+                    Please contact hostel management for assistance.
+                </p>
+
+                <a href="{% url 'student_dashboard' %}" class="primary-btn">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

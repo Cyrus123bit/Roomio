@@ -1,0 +1,408 @@
+/* ==============================
+   GLOBAL STYLING
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6fb;
+    color: #263248;
+}
+
+.auth-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+
+/* ==============================
+   LEFT BRAND PANEL
+================================ */
+
+.auth-brand-panel {
+    width: 48%;
+    background: #172b4d;
+    color: white;
+    padding: 42px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    text-decoration: none;
+    color: white;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.brand-icon {
+    font-size: 27px;
+}
+
+.brand-content {
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+.brand-tagline {
+    display: inline-block;
+    color: #a9c5f5;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+}
+
+.brand-content h1 {
+    font-size: clamp(36px, 4vw, 52px);
+    line-height: 1.2;
+    font-weight: 750;
+    margin-bottom: 22px;
+}
+
+.brand-content p {
+    color: #c3d0e4;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 440px;
+}
+
+.brand-footer {
+    color: #a9b8ce;
+    font-size: 12px;
+}
+
+
+/* ==============================
+   RIGHT FORM PANEL
+================================ */
+
+.auth-form-panel {
+    width: 52%;
+    min-height: 100vh;
+    padding: 55px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f8fc;
+}
+
+.register-container {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+}
+
+
+/* ==============================
+   FORM HEADING
+================================ */
+
+.form-heading {
+    margin-bottom: 28px;
+}
+
+.form-eyebrow {
+    display: inline-block;
+    color: #377dff;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.form-heading h2 {
+    font-size: 30px;
+    color: #172b4d;
+    font-weight: 750;
+    margin-bottom: 9px;
+}
+
+.form-heading p {
+    color: #8792a5;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   FORM FIELDS
+================================ */
+
+form {
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    color: #344258;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce2ec;
+    border-radius: 8px;
+    background: white;
+    color: #263248;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.form-group input {
+    min-height: 44px;
+}
+
+.form-group textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #377dff;
+    box-shadow: 0 0 0 3px rgba(55, 125, 255, 0.10);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #aab3c1;
+}
+
+
+/* ==============================
+   ERRORS AND MESSAGES
+================================ */
+
+.error {
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.alert {
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #c62828;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+
+/* ==============================
+   SUBMIT BUTTON
+================================ */
+
+.submit-btn {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #377dff;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.submit-btn:hover {
+    background: #2466df;
+    transform: translateY(-1px);
+}
+
+.submit-btn i {
+    margin-left: 8px;
+}
+
+
+/* ==============================
+   LOGIN LINK
+================================ */
+
+.form-bottom {
+    margin-top: 25px;
+    text-align: center;
+    color: #7e899b;
+    font-size: 13px;
+}
+
+.form-bottom a {
+    color: #377dff;
+    text-decoration: none;
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+.form-bottom a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==============================
+   SUCCESS PAGE
+================================ */
+
+.success-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: #f4f6fb;
+}
+
+.success-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 45px 38px;
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(23, 43, 77, 0.08);
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e6f7ed;
+    color: #20a45a;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.success-eyebrow {
+    color: #377dff;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+}
+
+.success-card h1 {
+    color: #172b4d;
+    font-size: 27px;
+    margin: 14px 0;
+}
+
+.success-card p {
+    color: #7e899b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 27px;
+}
+
+.success-btn {
+    display: block;
+    padding: 14px;
+    border-radius: 8px;
+    background: #377dff;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.success-btn:hover {
+    background: #2466df;
+}
+
+.success-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #377dff;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 900px) {
+
+    .auth-brand-panel {
+        width: 40%;
+        padding: 35px 28px;
+    }
+
+    .auth-form-panel {
+        width: 60%;
+        padding: 40px 25px;
+    }
+
+    .brand-content h1 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .auth-wrapper {
+        flex-direction: column;
+    }
+
+    .auth-brand-panel {
+        width: 100%;
+        min-height: 260px;
+        padding: 28px;
+    }
+
+    .brand-content {
+        margin: 45px 0 15px;
+    }
+
+    .brand-content h1 {
+        font-size: 32px;
+    }
+
+    .brand-footer {
+        display: none;
+    }
+
+    .auth-form-panel {
+        width: 100%;
+        min-height: auto;
+        padding: 40px 22px;
+    }
+
+    .form-heading h2 {
+        font-size: 26px;
+    }
+
+    .success-card {
+        padding: 35px 22px;
+    }
+}

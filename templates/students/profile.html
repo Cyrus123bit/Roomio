@@ -1,0 +1,143 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Roomio</title>
+
+    <link rel="stylesheet" href="{% static 'css/student_profile.css' %}">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <div class="profile-page">
+
+        <header class="profile-topbar">
+
+            <a href="{% url 'student_dashboard' %}" class="back-link">
+                <i class="bi bi-arrow-left"></i>
+                Back to Dashboard
+            </a>
+
+            <div class="profile-brand">
+                <i class="bi bi-buildings"></i>
+                Roomio
+            </div>
+
+        </header>
+
+
+        <main class="profile-container">
+
+            <div class="profile-heading">
+
+                <span class="eyebrow">STUDENT ACCOUNT</span>
+
+                <h1>My Profile</h1>
+
+                <p>View and manage your personal information.</p>
+
+            </div>
+
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="profile-message">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
+
+            <div class="profile-card">
+
+                <div class="profile-card-header">
+
+                    <div class="profile-avatar">
+                        {{ student.full_name|first|upper }}
+                    </div>
+
+                    <div>
+                        <h2>{{ student.full_name }}</h2>
+                        <p>Student Account</p>
+                    </div>
+
+                </div>
+
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                    <div class="profile-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                    {% endif %}
+
+
+                    <div class="profile-form-grid">
+
+                        <div class="profile-field">
+                            <label for="{{ form.full_name.id_for_label }}">Full Name</label>
+                            {{ form.full_name }}
+                            {{ form.full_name.errors }}
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="{{ form.email.id_for_label }}">Email Address</label>
+                            {{ form.email }}
+                            {{ form.email.errors }}
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="{{ form.phone.id_for_label }}">Phone Number</label>
+                            {{ form.phone }}
+                            {{ form.phone.errors }}
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="{{ form.college_name.id_for_label }}">College Name</label>
+                            {{ form.college_name }}
+                            {{ form.college_name.errors }}
+                        </div>
+
+                        <div class="profile-field full-width">
+                            <label for="{{ form.address.id_for_label }}">Complete Address</label>
+                            {{ form.address }}
+                            {{ form.address.errors }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="profile-actions">
+
+                        <a href="{% url 'student_dashboard' %}" class="cancel-btn">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="save-btn">
+                            <i class="bi bi-check2"></i>
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
