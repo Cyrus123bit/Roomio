@@ -1,0 +1,76 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Rooms | Roomio</title>
+
+    <link rel="stylesheet" href="{% static 'css/booking.css' %}">
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <header class="page-header">
+            <div>
+                <h1>Available Rooms</h1>
+                <p>Find a comfortable space to call home.</p>
+            </div>
+
+            <a href="{% url 'student_dashboard' %}" class="back-btn">
+                Back to Dashboard
+            </a>
+        </header>
+
+        <section class="rooms-grid">
+
+            {% for room in rooms %}
+
+            <div class="room-card">
+
+                <div class="room-top">
+                    <span class="room-badge">Available</span>
+                    <h2>Room {{ room.room_number }}</h2>
+                </div>
+
+                <div class="room-info">
+                    <p><strong>Floor:</strong> {{ room.floor }}</p>
+                    <p><strong>Sharing:</strong> {{ room.room_type }} Sharing</p>
+                    <p><strong>Total Beds:</strong> {{ room.total_capacity }}</p>
+                    <p><strong>Available Beds:</strong> {{ room.available_beds }}</p>
+                    <p><strong>Monthly Rent:</strong> ₹{{ room.monthly_rent }}</p>
+                </div>
+
+                {% if room.facilities %}
+                <div class="facilities">
+                    <strong>Facilities</strong>
+                    <p>{{ room.facilities }}</p>
+                </div>
+                {% endif %}
+
+                <a href="{% url 'create_booking' %}" class="book-btn">
+                    Request Booking
+                </a>
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-state">
+                <h2>No Rooms Available</h2>
+                <p>There are currently no rooms available. Please check again later.</p>
+            </div>
+
+            {% endfor %}
+
+        </section>
+
+    </div>
+
+</body>
+
+</html>

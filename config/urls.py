@@ -20,14 +20,18 @@ urlpatterns = [
     # Complaint Management Module
     path('complaints/', include('complaints.urls')),
 
+    # Booking Management Module
+    path('bookings/', include('bookings.urls')),
+
     # Owner Dashboard
     path('owner/dashboard/', views.owner_dashboard, name='owner_dashboard'),
 
+    # Owner Module
     path('owners/', include('owners.urls')),
 ]
 
 
-# Media files configuration (uploaded complaint images)
+# Media files configuration
 if settings.DEBUG:
     urlpatterns += static(
         settings.MEDIA_URL,

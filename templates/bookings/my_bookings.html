@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | Roomio</title>
+
+    <link rel="stylesheet" href="{% static 'css/booking.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <div class="booking-container">
+
+        <div class="booking-header">
+            <h1>My Bookings</h1>
+            <p>Track your hostel booking requests and history.</p>
+        </div>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <div class="booking-actions">
+            <a href="{% url 'available_rooms' %}" class="submit-btn">
+                <i class="bi bi-plus-circle"></i> Book a Room
+            </a>
+
+            <a href="{% url 'student_dashboard' %}" class="back-btn">
+                <i class="bi bi-arrow-left"></i> Dashboard
+            </a>
+        </div>
+
+        <div class="booking-list">
+
+            {% for booking in bookings %}
+
+            <div class="booking-card">
+
+                <div class="booking-card-header">
+
+                    <div>
+                        <h2>Room {{ booking.room.room_number }}</h2>
+                        <p>Booking #{{ booking.id }}</p>
+                    </div>
+
+                    <span class="status-badge {{ booking.status }}">
+                        {{ booking.get_status_display }}
+                    </span>
+
+                </div>
+
+                <div class="booking-details">
+
+                    <div>
+                        <span>Floor</span>
+                        <strong>{{ booking.room.floor }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Room Type</span>
+                        <strong>{{ booking.room.room_type }} Sharing</strong>
+                    </div>
+
+                    <div>
+                        <span>Check-in Date</span>
+                        <strong>{{ booking.check_in_date|date:"d M Y" }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Duration</span>
+                        <strong>{{ booking.duration_months }} Months</strong>
+                    </div>
+
+                    <div>
+                        <span>Monthly Rent</span>
+                        <strong>₹{{ booking.monthly_rent }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Requested On</span>
+                        <strong>{{ booking.created_at|date:"d M Y" }}</strong>
+                    </div>
+
+                </div>
+
+                {% if booking.owner_response %}
+                <div class="owner-response">
+                    <strong>Owner Response</strong>
+                    <p>{{ booking.owner_response }}</p>
+                </div>
+                {% endif %}
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-state">
+                <i class="bi bi-calendar-x"></i>
+
+                <h2>No Bookings Yet</h2>
+
+                <p>
+                    You haven't submitted any room booking requests.
+                    Explore available rooms to get started.
+                </p>
+
+                <a href="{% url 'available_rooms' %}" class="submit-btn">
+                    Explore Rooms
+                </a>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

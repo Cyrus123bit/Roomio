@@ -1,0 +1,63 @@
+from django import forms
+from .models import Booking
+from rooms.models import Room
+
+
+class BookingForm(forms.ModelForm):
+
+    class Meta:
+        model = Booking
+
+        fields = [
+            'room',
+            'check_in_date',
+            'duration_months',
+        ]
+
+        widgets = {
+            'room': forms.Select(attrs={
+                'class': 'form-control'
+            }),
+
+            'check_in_date': forms.DateInput(attrs={
+                'type': 'date',
+                'class': 'form-control'
+            }),
+
+            'duration_months': forms.NumberInput(attrs={
+                'class': 'form-control',
+                'min': 1,
+                'max': 12
+            }),
+        }
+
+    def __init__(self, *args, **kwargs):
+
+        super().__init__(*args, **kwargs)
+
+        self.fields['room'].queryset = Room.objects.filter(
+            is_available=True,
+            total_capacity__gt=0
+        )
+
+    def clean_duration_months(self):
+
+        duration = self.cleaned_data['duration_months']
+
+        if duration < 1 or duration > 12:
+            raise forms.ValidationError(
+                'Booking duration must be between 1 and 12 months.'
+            )
+
+        return duration
+
+    def clean_room(self):
+
+        room = self.cleaned_data['room']
+
+        if not room.is_available or room.available_beds <= 0:
+            raise forms.ValidationError(
+                'This room is currently unavailable.'
+            )
+
+        return room

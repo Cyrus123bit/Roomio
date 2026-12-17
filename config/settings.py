@@ -38,7 +38,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    # Roomio Apps
     'accounts',
     'students',
     'owners',
@@ -47,6 +46,8 @@ INSTALLED_APPS = [
     'complaints',
     'gatepasses',
     'mess',
+    'bookings',
+    
 ]
 
 MIDDLEWARE = [

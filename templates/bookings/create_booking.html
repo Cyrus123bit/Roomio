@@ -1,0 +1,95 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Request Booking | Roomio</title>
+
+    <link rel="stylesheet" href="{% static 'css/booking.css' %}">
+</head>
+
+<body>
+
+    <div class="booking-container">
+
+        <div class="booking-header">
+            <h1>Request a Room</h1>
+            <p>Complete the details below to request your accommodation.</p>
+        </div>
+
+        <div class="booking-card">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {% if messages %}
+                {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+                {% endif %}
+
+                {% if form.non_field_errors %}
+                <div class="message error">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="{{ form.room.id_for_label }}">Select Room</label>
+                    {{ form.room }}
+
+                    {% for error in form.room.errors %}
+                    <small class="error-text">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.check_in_date.id_for_label }}">Check-in Date</label>
+                    {{ form.check_in_date }}
+
+                    {% for error in form.check_in_date.errors %}
+                    <small class="error-text">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.duration_months.id_for_label }}">
+                        Duration (Months)
+                    </label>
+
+                    {{ form.duration_months }}
+
+                    {% for error in form.duration_months.errors %}
+                    <small class="error-text">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="booking-note">
+                    <strong>Important:</strong>
+                    Your booking will remain pending until the hostel owner approves it.
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Booking Request
+                </button>
+
+            </form>
+
+            <a href="{% url 'available_rooms' %}" class="back-link">
+                ← Back to Available Rooms
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

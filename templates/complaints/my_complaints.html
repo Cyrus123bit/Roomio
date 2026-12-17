@@ -1,0 +1,87 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Complaints | Roomio</title>
+
+    <link rel="stylesheet" href="{% static 'css/complaints.css' %}">
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <div class="complaint-card">
+
+            <a href="{% url 'student_dashboard' %}" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+            <div class="heading">
+                <span class="tag">ROOMIO SUPPORT</span>
+                <h1>My Complaints</h1>
+                <p>Track your complaints and check their latest status.</p>
+            </div>
+
+            <a href="{% url 'raise_complaint' %}" class="submit-btn new-complaint">
+                + Raise New Complaint
+            </a>
+
+            <div class="complaint-list">
+
+                {% for complaint in complaints %}
+
+                <div class="complaint-item">
+
+                    <div class="complaint-top">
+                        <div>
+                            <h3>{{ complaint.title }}</h3>
+                            <span class="category">
+                                {{ complaint.get_category_display }}
+                            </span>
+                        </div>
+
+                        <span class="status status-{{ complaint.status }}">
+                            {{ complaint.get_status_display }}
+                        </span>
+                    </div>
+
+                    <p class="description">
+                        {{ complaint.description|truncatechars:120 }}
+                    </p>
+
+                    <div class="complaint-footer">
+                        <span>
+                            Submitted: {{ complaint.created_at|date:"d M Y" }}
+                        </span>
+
+                        <a href="{% url 'complaint_detail' complaint.id %}">
+                            View Details →
+                        </a>
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <div class="empty-state">
+                    <h3>No complaints yet</h3>
+                    <p>You haven't submitted any complaints.</p>
+                    <p>Your submitted complaints will appear here.</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

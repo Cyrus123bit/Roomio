@@ -1,0 +1,84 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Details | Roomio</title>
+
+    <link rel="stylesheet" href="{% static 'css/complaints.css' %}">
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <div class="complaint-card">
+
+            <a href="{% url 'my_complaints' %}" class="back-link">
+                ← Back to My Complaints
+            </a>
+
+            <div class="heading">
+                <span class="tag">COMPLAINT #{{ complaint.id }}</span>
+                <h1>{{ complaint.title }}</h1>
+                <p>Submitted on {{ complaint.created_at|date:"d M Y, h:i A" }}</p>
+            </div>
+
+            <div class="detail-section">
+                <h3>Complaint Information</h3>
+
+                <p><strong>Category:</strong> {{ complaint.get_category_display }}</p>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span class="status status-{{ complaint.status }}">
+                        {{ complaint.get_status_display }}
+                    </span>
+                </p>
+
+                <p><strong>Description:</strong></p>
+                <p class="description">{{ complaint.description|linebreaksbr }}</p>
+            </div>
+
+            {% if complaint.images.all %}
+            <div class="detail-section">
+                <h3>Attached Images</h3>
+
+                <div class="image-gallery">
+                    {% for item in complaint.images.all %}
+                    <a href="{{ item.image.url }}" target="_blank">
+                        <img src="{{ item.image.url }}" alt="Complaint attachment">
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="detail-section response-section">
+                <h3>Owner's Response</h3>
+
+                {% if complaint.owner_response %}
+                <p>{{ complaint.owner_response|linebreaksbr }}</p>
+                {% else %}
+                <p class="waiting-response">
+                    Your complaint is awaiting a response from the hostel management.
+                </p>
+                {% endif %}
+            </div>
+
+            <div class="detail-section">
+                <p class="last-updated">
+                    Last updated: {{ complaint.updated_at|date:"d M Y, h:i A" }}
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
