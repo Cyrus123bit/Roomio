@@ -23,6 +23,9 @@ urlpatterns = [
     # Booking Management Module
     path('bookings/', include('bookings.urls')),
 
+    # Gate Pass Management Module
+    path('gatepasses/', include('gatepasses.urls')),
+
     # Owner Dashboard
     path('owner/dashboard/', views.owner_dashboard, name='owner_dashboard'),
 

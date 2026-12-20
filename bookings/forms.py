@@ -1,4 +1,6 @@
 from django import forms
+from django.utils import timezone
+
 from .models import Booking
 from rooms.models import Room
 
@@ -37,8 +39,19 @@ class BookingForm(forms.ModelForm):
 
         self.fields['room'].queryset = Room.objects.filter(
             is_available=True,
-            total_capacity__gt=0
+            occupied_beds__lt=models.F('total_capacity')
         )
+
+    def clean_check_in_date(self):
+
+        check_in_date = self.cleaned_data['check_in_date']
+
+        if check_in_date < timezone.localdate():
+            raise forms.ValidationError(
+                'Check-in date cannot be in the past.'
+            )
+
+        return check_in_date
 
     def clean_duration_months(self):
 

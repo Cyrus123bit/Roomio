@@ -10,6 +10,126 @@
 
     <link rel="stylesheet" href="{% static 'css/student_dashboard.css' %}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        .booking-popup-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 9999;
+        }
+
+        .booking-popup {
+            background: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            padding: 40px 32px;
+            border-radius: 22px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+            animation: popupAppear 0.35s ease;
+        }
+
+        @keyframes popupAppear {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 18px;
+            border: none;
+            background: #f1f5f9;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 23px;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .popup-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            background: #eff6ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+        }
+
+        .booking-popup h2 {
+            color: #172554;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .booking-popup p {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .popup-primary-btn {
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            background: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: 0.2s;
+            box-sizing: border-box;
+        }
+
+        .popup-primary-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .popup-secondary-btn {
+            margin-top: 14px;
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .popup-secondary-btn:hover {
+            color: #172554;
+        }
+
+        @media (max-width: 480px) {
+            .booking-popup {
+                padding: 35px 22px;
+            }
+
+            .booking-popup h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
@@ -30,58 +150,62 @@
 
             <nav class="sidebar-nav">
 
-                <!-- Overview -->
                 <a href="{% url 'student_dashboard' %}" class="nav-link active">
                     <i class="bi bi-grid"></i>
                     <span>Overview</span>
                 </a>
 
-                <!-- My Profile -->
                 <a href="{% url 'student_profile' %}" class="nav-link">
                     <i class="bi bi-person"></i>
                     <span>My Profile</span>
                 </a>
 
-                <!-- My Room -->
                 <a href="{% url 'my_room' %}" class="nav-link">
                     <i class="bi bi-house-door"></i>
                     <span>My Room</span>
                 </a>
 
-                <!-- Change Room -->
+                {% if not student.assigned_room %}
+                <a href="{% url 'available_rooms' %}" class="nav-link">
+                    <i class="bi bi-building-add"></i>
+                    <span>Available Rooms</span>
+                </a>
+                {% endif %}
+
                 <a href="{% url 'change_room' %}" class="nav-link">
                     <i class="bi bi-arrow-left-right"></i>
                     <span>Change Room</span>
                 </a>
 
-                <!-- My Bookings -->
                 <a href="{% url 'my_bookings' %}" class="nav-link">
                     <i class="bi bi-calendar-check"></i>
                     <span>My Bookings</span>
                 </a>
 
-                <!-- Payments - Coming Soon -->
                 <a href="#" class="nav-link">
                     <i class="bi bi-credit-card"></i>
                     <span>Payments</span>
                 </a>
 
-                <!-- My Complaints -->
                 <a href="{% url 'my_complaints' %}" class="nav-link">
                     <i class="bi bi-chat-left-text"></i>
                     <span>My Complaints</span>
                 </a>
 
-                <!-- Raise Complaint -->
                 <a href="{% url 'raise_complaint' %}" class="nav-link">
                     <i class="bi bi-plus-circle"></i>
                     <span>Raise Complaint</span>
                 </a>
 
-                <!-- Gate Pass - Coming Soon -->
-                <a href="#" class="nav-link">
+                <!-- GATE PASS LINKS -->
+                <a href="{% url 'apply_gatepass' %}" class="nav-link">
                     <i class="bi bi-pass"></i>
-                    <span>Gate Pass</span>
+                    <span>Apply Gate Pass</span>
+                </a>
+
+                <a href="{% url 'my_gatepasses' %}" class="nav-link">
+                    <i class="bi bi-card-checklist"></i>
+                    <span>My Gate Passes</span>
                 </a>
 
             </nav>
@@ -113,7 +237,6 @@
         <!-- MAIN CONTENT -->
         <main class="main-content">
 
-            <!-- TOPBAR -->
             <header class="topbar">
 
                 <button class="menu-toggle" id="menuToggle">
@@ -141,10 +264,8 @@
             </header>
 
 
-            <!-- DASHBOARD CONTENT -->
             <section class="content-area">
 
-                <!-- WELCOME SECTION -->
                 <div class="welcome-section">
 
                     <div>
@@ -166,22 +287,15 @@
                 </div>
 
 
-                <!-- OVERVIEW -->
                 <div class="section-heading">
-
                     <h2>Overview</h2>
-
                     <span>Your account at a glance</span>
-
                 </div>
 
 
-                <!-- STATISTICS -->
                 <div class="stats-grid">
 
-                    <!-- Account Status -->
                     <div class="stat-card">
-
                         <div class="stat-icon blue">
                             <i class="bi bi-person-check"></i>
                         </div>
@@ -190,64 +304,51 @@
                             <p>Account Status</p>
                             <h3>Active</h3>
                         </div>
-
                     </div>
 
 
-                    <!-- College -->
                     <div class="stat-card">
-
                         <div class="stat-icon green">
                             <i class="bi bi-building"></i>
                         </div>
 
                         <div>
                             <p>College</p>
-
                             <h3 class="small-value">
                                 {{ student.college_name }}
                             </h3>
                         </div>
-
                     </div>
 
 
-                    <!-- Member Since -->
                     <div class="stat-card">
-
                         <div class="stat-icon orange">
                             <i class="bi bi-calendar3"></i>
                         </div>
 
                         <div>
                             <p>Member Since</p>
-
                             <h3>
                                 {{ student.created_at|date:"M Y" }}
                             </h3>
                         </div>
-
                     </div>
 
                 </div>
 
 
-                <!-- PROFILE AND QUICK ACTIONS -->
                 <div class="dashboard-grid">
-
 
                     <!-- PERSONAL INFORMATION -->
                     <div class="panel profile-panel">
 
                         <div class="panel-heading">
-
                             <div>
                                 <h2>Personal Information</h2>
                                 <p>Your registered details</p>
                             </div>
 
                             <i class="bi bi-person-vcard"></i>
-
                         </div>
 
 
@@ -293,22 +394,34 @@
                     <div class="panel actions-panel">
 
                         <div class="panel-heading">
-
                             <div>
                                 <h2>Quick Actions</h2>
                                 <p>Shortcuts to your services</p>
                             </div>
 
                             <i class="bi bi-lightning-charge"></i>
-
                         </div>
 
 
                         <div class="action-list">
 
-                            <!-- My Room -->
-                            <a href="{% url 'my_room' %}" class="action-item">
+                            {% if not student.assigned_room %}
+                            <a href="{% url 'available_rooms' %}" class="action-item">
+                                <div class="action-icon">
+                                    <i class="bi bi-building-add"></i>
+                                </div>
 
+                                <div>
+                                    <h4>Available Rooms</h4>
+                                    <p>Explore and request your hostel room</p>
+                                </div>
+
+                                <i class="bi bi-arrow-up-right"></i>
+                            </a>
+                            {% endif %}
+
+
+                            <a href="{% url 'my_room' %}" class="action-item">
                                 <div class="action-icon">
                                     <i class="bi bi-house-door"></i>
                                 </div>
@@ -319,13 +432,10 @@
                                 </div>
 
                                 <i class="bi bi-arrow-up-right"></i>
-
                             </a>
 
 
-                            <!-- Change Room -->
                             <a href="{% url 'change_room' %}" class="action-item">
-
                                 <div class="action-icon">
                                     <i class="bi bi-arrow-left-right"></i>
                                 </div>
@@ -336,13 +446,10 @@
                                 </div>
 
                                 <i class="bi bi-arrow-up-right"></i>
-
                             </a>
 
 
-                            <!-- My Bookings -->
                             <a href="{% url 'my_bookings' %}" class="action-item">
-
                                 <div class="action-icon">
                                     <i class="bi bi-calendar-check"></i>
                                 </div>
@@ -353,13 +460,10 @@
                                 </div>
 
                                 <i class="bi bi-arrow-up-right"></i>
-
                             </a>
 
 
-                            <!-- Raise a Complaint -->
                             <a href="{% url 'raise_complaint' %}" class="action-item">
-
                                 <div class="action-icon">
                                     <i class="bi bi-chat-dots"></i>
                                 </div>
@@ -370,13 +474,10 @@
                                 </div>
 
                                 <i class="bi bi-arrow-up-right"></i>
-
                             </a>
 
 
-                            <!-- My Complaints -->
                             <a href="{% url 'my_complaints' %}" class="action-item">
-
                                 <div class="action-icon">
                                     <i class="bi bi-chat-left-text"></i>
                                 </div>
@@ -387,9 +488,36 @@
                                 </div>
 
                                 <i class="bi bi-arrow-up-right"></i>
-
                             </a>
 
+
+                            <!-- GATE PASS QUICK ACTIONS -->
+                            <a href="{% url 'apply_gatepass' %}" class="action-item">
+                                <div class="action-icon">
+                                    <i class="bi bi-pass"></i>
+                                </div>
+
+                                <div>
+                                    <h4>Apply for Gate Pass</h4>
+                                    <p>Submit a new gate pass request</p>
+                                </div>
+
+                                <i class="bi bi-arrow-up-right"></i>
+                            </a>
+
+
+                            <a href="{% url 'my_gatepasses' %}" class="action-item">
+                                <div class="action-icon">
+                                    <i class="bi bi-card-checklist"></i>
+                                </div>
+
+                                <div>
+                                    <h4>My Gate Passes</h4>
+                                    <p>Track your gate pass requests</p>
+                                </div>
+
+                                <i class="bi bi-arrow-up-right"></i>
+                            </a>
 
                         </div>
 
@@ -398,11 +526,8 @@
                 </div>
 
 
-                <!-- FOOTER -->
                 <footer class="dashboard-footer">
-
                     © 2026 Roomio. Made for better student living.
-
                 </footer>
 
             </section>
@@ -412,7 +537,85 @@
     </div>
 
 
-    <!-- JAVASCRIPT -->
+    <!-- BOOKING REMINDER POPUP -->
+    {% if show_booking_popup %}
+
+    <div class="booking-popup-overlay" id="bookingPopup">
+
+        <div class="booking-popup">
+
+            <button type="button" class="popup-close" onclick="closeBookingPopup()" aria-label="Close">
+                &times;
+            </button>
+
+            {% if booking_popup_type == 'no_booking' %}
+
+            <div class="popup-icon">🏠</div>
+
+            <h2>Your Room Awaits!</h2>
+
+            <p>
+                You haven't booked your hostel room yet.
+                Explore our available rooms and find your perfect space.
+            </p>
+
+            <a href="{% url 'available_rooms' %}" class="popup-primary-btn">
+                Explore Available Rooms
+            </a>
+
+            {% elif booking_popup_type == 'pending' %}
+
+            <div class="popup-icon">⏳</div>
+
+            <h2>Booking Request Pending</h2>
+
+            <p>
+                Your room booking request has been submitted successfully.
+                Please wait while the hostel owner reviews it.
+            </p>
+
+            <a href="{% url 'my_bookings' %}" class="popup-primary-btn">
+                View My Booking
+            </a>
+
+            {% elif booking_popup_type == 'confirmed' %}
+
+            <div class="popup-icon">✅</div>
+
+            <h2>Booking Confirmed!</h2>
+
+            <p>
+                Your booking has been confirmed.
+                Your room assignment is being processed.
+            </p>
+
+            <a href="{% url 'my_bookings' %}" class="popup-primary-btn">
+                View My Booking
+            </a>
+
+            {% endif %}
+
+            <button type="button" class="popup-secondary-btn" onclick="closeBookingPopup()">
+                Maybe Later
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+        function closeBookingPopup() {
+            const popup = document.getElementById('bookingPopup');
+
+            if (popup) {
+                popup.style.display = 'none';
+            }
+        }
+    </script>
+
+    {% endif %}
+
+
     <script src="{% static 'js/student_dashboard.js' %}"></script>
 
 </body>

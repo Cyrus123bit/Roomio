@@ -1,0 +1,132 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Gate Passes | Roomio</title>
+
+    <link rel="stylesheet" href="{% static 'css/gatepass.css' %}">
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <header class="page-header">
+            <div>
+                <h1>My Gate Passes</h1>
+                <p>Track all your gate pass requests.</p>
+            </div>
+
+            <div>
+                <a href="{% url 'student_dashboard' %}" class="back-btn">
+                    Back to Dashboard
+                </a>
+
+                <a href="{% url 'apply_gatepass' %}" class="submit-btn">
+                    Apply New Gate Pass
+                </a>
+            </div>
+        </header>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <section class="filter-section">
+
+            <input type="search" id="gatepass-search" placeholder="Search destination or purpose..."
+                class="form-control">
+
+            <select id="gatepass-status-filter" class="form-control">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+                <option value="completed">Completed</option>
+            </select>
+
+        </section>
+
+        <main class="gatepass-list">
+
+            {% for gatepass in gatepasses %}
+
+            <article class="gatepass-card" data-status="{{ gatepass.status }}">
+
+                <div class="card-header">
+                    <h2>{{ gatepass.destination }}</h2>
+
+                    <span class="status {{ gatepass.status }}">
+                        {{ gatepass.get_status_display }}
+                    </span>
+                </div>
+
+                <div class="card-details">
+
+                    <p>
+                        <strong>Purpose:</strong>
+                        {{ gatepass.purpose }}
+                    </p>
+
+                    <p>
+                        <strong>Departure:</strong>
+                        {{ gatepass.departure_datetime|date:"d M Y, h:i A" }}
+                    </p>
+
+                    <p>
+                        <strong>Expected Return:</strong>
+                        {{ gatepass.expected_return_datetime|date:"d M Y, h:i A" }}
+                    </p>
+
+                    <p>
+                        <strong>Request Submitted:</strong>
+                        {{ gatepass.created_at|date:"d M Y, h:i A" }}
+                    </p>
+
+                    {% if gatepass.owner_response %}
+                    <div class="owner-response">
+                        <strong>Owner Response:</strong>
+                        <p>{{ gatepass.owner_response }}</p>
+                    </div>
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="empty-state">
+                <h2>No Gate Pass Requests Yet</h2>
+                <p>You haven't submitted any gate pass requests.</p>
+
+                <a href="{% url 'apply_gatepass' %}" class="submit-btn">
+                    Apply for Gate Pass
+                </a>
+            </div>
+
+            {% endfor %}
+
+            <div id="no-filter-results" class="empty-state" style="display: none;">
+                <h2>No Matching Requests</h2>
+                <p>Try changing your search or status filter.</p>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="{% static 'js/gatepass.js' %}"></script>
+
+</body>
+
+</html>

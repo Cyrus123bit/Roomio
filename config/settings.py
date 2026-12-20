@@ -31,6 +31,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    # Django apps
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -38,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    # Project apps
     'accounts',
     'students',
     'owners',
@@ -47,7 +49,6 @@ INSTALLED_APPS = [
     'gatepasses',
     'mess',
     'bookings',
-    
 ]
 
 MIDDLEWARE = [

@@ -1,12 +1,17 @@
-from django.db import transaction
 from rooms.models import RoomChangeRequest
-from .forms import RoomChangeRequestForm
+from bookings.models import Booking
+
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 
-from .forms import StudentRegistrationForm, StudentProfileForm
+from .forms import (
+    RoomChangeRequestForm,
+    StudentRegistrationForm,
+    StudentProfileForm
+)
+
 from .models import Student
 
 
@@ -80,6 +85,9 @@ def student_login(request):
 
                 login(request, user)
 
+                # Show booking popup once after login
+                request.session['show_booking_popup'] = True
+
                 return redirect('student_dashboard')
 
             messages.error(
@@ -109,9 +117,9 @@ def student_dashboard(request):
 
     try:
 
-        student = Student.objects.get(
-            user=request.user
-        )
+        student = Student.objects.select_related(
+            'assigned_room'
+        ).get(user=request.user)
 
     except Student.DoesNotExist:
 
@@ -119,11 +127,39 @@ def student_dashboard(request):
 
         return redirect('student_login')
 
+    # Get student's active booking
+    active_booking = Booking.objects.filter(
+        student=student,
+        status__in=['pending', 'confirmed']
+    ).order_by('-created_at').first()
+
+    show_booking_popup = False
+    booking_popup_type = None
+
+    # Check whether popup should appear
+    if request.session.get('show_booking_popup', False):
+
+        # Only show popup if student has no assigned room
+        if not student.assigned_room:
+
+            if active_booking:
+                booking_popup_type = active_booking.status
+            else:
+                booking_popup_type = 'no_booking'
+
+            show_booking_popup = True
+
+        # Remove the session flag so popup doesn't appear again
+        request.session['show_booking_popup'] = False
+
     return render(
         request,
         'students/dashboard.html',
         {
-            'student': student
+            'student': student,
+            'active_booking': active_booking,
+            'show_booking_popup': show_booking_popup,
+            'booking_popup_type': booking_popup_type,
         }
     )
 
@@ -203,6 +239,7 @@ def student_logout(request):
 
     return redirect('student_dashboard')
 
+
 # ==============================
 # STUDENT MY ROOM
 # ==============================
@@ -211,12 +248,15 @@ def student_logout(request):
 def my_room(request):
 
     try:
+
         student = Student.objects.select_related(
             'assigned_room'
         ).get(user=request.user)
 
     except Student.DoesNotExist:
+
         logout(request)
+
         return redirect('student_login')
 
     return render(
@@ -236,12 +276,15 @@ def my_room(request):
 def change_room(request):
 
     try:
+
         student = Student.objects.select_related(
             'assigned_room'
         ).get(user=request.user)
 
     except Student.DoesNotExist:
+
         logout(request)
+
         return redirect('student_login')
 
     # A student must already have an assigned room

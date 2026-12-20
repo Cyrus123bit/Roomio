@@ -1,0 +1,103 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Gate Pass | Roomio</title>
+
+    <link rel="stylesheet" href="{% static 'css/gatepass.css' %}">
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <header class="page-header">
+            <div>
+                <h1>Apply for Gate Pass</h1>
+                <p>Submit a request before leaving the hostel.</p>
+            </div>
+
+            <a href="{% url 'student_dashboard' %}" class="back-btn">
+                Back to Dashboard
+            </a>
+        </header>
+
+        <main class="form-container">
+
+            <div class="form-heading">
+                <h2>Gate Pass Request</h2>
+                <p>Please provide your departure and return details.</p>
+            </div>
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <form method="POST" id="gatepass-form">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="{{ form.destination.id_for_label }}">Destination</label>
+                    {{ form.destination }}
+
+                    {% for error in form.destination.errors %}
+                    <small class="error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.purpose.id_for_label }}">Reason for Leaving</label>
+                    {{ form.purpose }}
+
+                    {% for error in form.purpose.errors %}
+                    <small class="error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.departure_datetime.id_for_label }}">Departure Date & Time</label>
+                    {{ form.departure_datetime }}
+
+                    {% for error in form.departure_datetime.errors %}
+                    <small class="error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.expected_return_datetime.id_for_label }}">Expected Return Date & Time</label>
+                    {{ form.expected_return_datetime }}
+
+                    {% for error in form.expected_return_datetime.errors %}
+                    <small class="error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Gate Pass Request
+                </button>
+
+            </form>
+
+        </main>
+
+    </div>
+
+    <script src="{% static 'js/gatepass.js' %}"></script>
+
+</body>
+
+</html>
