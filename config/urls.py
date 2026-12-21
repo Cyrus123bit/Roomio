@@ -11,20 +11,23 @@ urlpatterns = [
     # Django Admin
     path('admin/', admin.site.urls),
 
-    # Homepage - Student and Owner Login Selection
+    # Homepage
     path('', views.home, name='home'),
 
     # Student Module
     path('students/', include('students.urls')),
 
-    # Complaint Management Module
+    # Complaint Management
     path('complaints/', include('complaints.urls')),
 
-    # Booking Management Module
+    # Booking Management
     path('bookings/', include('bookings.urls')),
 
-    # Gate Pass Management Module
+    # Gate Pass Management
     path('gatepasses/', include('gatepasses.urls')),
+
+    # Payment Management
+    path('payments/', include('payments.urls')),
 
     # Owner Dashboard
     path('owner/dashboard/', views.owner_dashboard, name='owner_dashboard'),

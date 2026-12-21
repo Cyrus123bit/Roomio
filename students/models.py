@@ -25,6 +25,12 @@ class Student(models.Model):
         related_name='students'
     )
 
+    # Date when the current room was assigned
+    room_assigned_on = models.DateField(
+        null=True,
+        blank=True
+    )
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
