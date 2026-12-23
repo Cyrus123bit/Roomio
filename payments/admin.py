@@ -1,10 +1,14 @@
-from django.contrib import admin
+from django.contrib import admin, messages
+from django.core.exceptions import ValidationError
+
 from .models import PaymentInvoice, Payment
 
 
 class PaymentInline(admin.TabularInline):
+
     model = Payment
     extra = 0
+
     fields = (
         'amount',
         'payment_method',
@@ -12,6 +16,8 @@ class PaymentInline(admin.TabularInline):
         'status',
         'payment_date',
     )
+
+    readonly_fields = ()
 
 
 @admin.register(PaymentInvoice)
@@ -27,7 +33,9 @@ class PaymentInvoiceAdmin(admin.ModelAdmin):
         'get_payment_status',
     )
 
-    list_filter = ('due_date',)
+    list_filter = (
+        'due_date',
+    )
 
     search_fields = (
         'student__full_name',
@@ -35,7 +43,9 @@ class PaymentInvoiceAdmin(admin.ModelAdmin):
         'room__room_number',
     )
 
-    readonly_fields = ('created_at',)
+    readonly_fields = (
+        'created_at',
+    )
 
     inlines = [PaymentInline]
 
@@ -75,4 +85,64 @@ class PaymentAdmin(admin.ModelAdmin):
         'transaction_id',
     )
 
-    readonly_fields = ('created_at',)
+    readonly_fields = (
+        'created_at',
+    )
+
+    actions = [
+        'verify_payments',
+        'reject_payments',
+    ]
+
+    @admin.action(description='Verify selected payments')
+    def verify_payments(self, request, queryset):
+
+        verified = 0
+        failed = 0
+
+        for payment in queryset:
+
+            if payment.status != 'pending':
+                continue
+
+            payment.status = 'successful'
+
+            if not payment.payment_date:
+                from django.utils import timezone
+                payment.payment_date = timezone.now()
+
+            try:
+                payment.save()
+                verified += 1
+
+            except ValidationError:
+                payment.status = 'pending'
+                failed += 1
+
+        if verified:
+            self.message_user(
+                request,
+                f'{verified} payment(s) verified successfully.',
+                messages.SUCCESS
+            )
+
+        if failed:
+            self.message_user(
+                request,
+                f'{failed} payment(s) could not be verified because '
+                'they exceed the remaining invoice balance.',
+                messages.ERROR
+            )
+
+    @admin.action(description='Reject selected pending payments')
+    def reject_payments(self, request, queryset):
+
+        updated = queryset.filter(
+            status='pending'
+        ).update(status='failed')
+
+        self.message_user(
+            request,
+            f'{updated} pending payment(s) rejected.',
+            messages.WARNING
+        )

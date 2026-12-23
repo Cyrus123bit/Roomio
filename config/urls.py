@@ -30,7 +30,7 @@ urlpatterns = [
     path('payments/', include('payments.urls')),
 
     # Owner Dashboard
-    path('owner/dashboard/', views.owner_dashboard, name='owner_dashboard'),
+    path('owner/dashboard/', views.owner_dashboard, name='legacy_owner_dashboard'),
 
     # Owner Module
     path('owners/', include('owners.urls')),

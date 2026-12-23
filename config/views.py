@@ -8,4 +8,5 @@ def home(request):
 
 # Owner dashboard
 def owner_dashboard(request):
-    return render(request, 'owner/dashboard.html')
+    from owners.views import owner_dashboard as owners_dashboard
+    return owners_dashboard(request)
