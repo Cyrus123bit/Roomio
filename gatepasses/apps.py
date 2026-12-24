@@ -2,4 +2,10 @@ from django.apps import AppConfig
 
 
 class GatepassesConfig(AppConfig):
+
+    default_auto_field = 'django.db.models.BigAutoField'
+
     name = 'gatepasses'
+
+    def ready(self):
+        import gatepasses.signals

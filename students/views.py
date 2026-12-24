@@ -1,10 +1,15 @@
+from datetime import timedelta
+
 from rooms.models import RoomChangeRequest
 from bookings.models import Booking
+from payments.models import PaymentInvoice
+from notifications.models import Notification
 
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.utils import timezone
 
 from .forms import (
     RoomChangeRequestForm,
@@ -127,7 +132,10 @@ def student_dashboard(request):
 
         return redirect('student_login')
 
-    # Get student's active booking
+    # ------------------------------
+    # ACTIVE BOOKING
+    # ------------------------------
+
     active_booking = Booking.objects.filter(
         student=student,
         status__in=['pending', 'confirmed']
@@ -136,10 +144,8 @@ def student_dashboard(request):
     show_booking_popup = False
     booking_popup_type = None
 
-    # Check whether popup should appear
     if request.session.get('show_booking_popup', False):
 
-        # Only show popup if student has no assigned room
         if not student.assigned_room:
 
             if active_booking:
@@ -149,17 +155,103 @@ def student_dashboard(request):
 
             show_booking_popup = True
 
-        # Remove the session flag so popup doesn't appear again
         request.session['show_booking_popup'] = False
+
+    # ------------------------------
+    # PAYMENT REMINDER
+    # ------------------------------
+
+    today = timezone.localdate()
+
+    unpaid_invoices = [
+        invoice
+        for invoice in PaymentInvoice.objects.filter(
+            student=student
+        ).select_related('room').order_by('due_date')
+        if invoice.remaining_amount > 0
+    ]
+
+    payment_reminder = None
+    show_payment_popup = False
+
+    if unpaid_invoices:
+
+        next_invoice = unpaid_invoices[0]
+
+        days_remaining = (
+            next_invoice.due_date - today
+        ).days
+
+        reminder_stage = None
+
+        if days_remaining == 3:
+            reminder_stage = '3_days'
+
+        elif days_remaining == 2:
+            reminder_stage = '2_days'
+
+        elif days_remaining == 1:
+            reminder_stage = '1_day'
+
+        elif days_remaining == 0:
+            reminder_stage = 'due_today'
+
+        elif days_remaining < 0:
+            reminder_stage = 'overdue'
+
+        if reminder_stage:
+
+            reminder_session_key = (
+                f'payment_reminder_{next_invoice.id}_{reminder_stage}'
+            )
+
+            if not request.session.get(reminder_session_key, False):
+
+                show_payment_popup = True
+
+                request.session[reminder_session_key] = True
+
+                payment_reminder = {
+                    'invoice': next_invoice,
+                    'days_remaining': days_remaining,
+                    'stage': reminder_stage,
+                }
+
+    # ------------------------------
+    # NOTIFICATIONS
+    # ------------------------------
+
+    recent_notifications = Notification.objects.filter(
+        student=student
+    ).order_by('-created_at')[:5]
+
+    unread_notification_count = Notification.objects.filter(
+        student=student,
+        is_read=False
+    ).count()
+
+    # ------------------------------
+    # DASHBOARD
+    # ------------------------------
 
     return render(
         request,
         'students/dashboard.html',
         {
             'student': student,
+
+            # Booking popup
             'active_booking': active_booking,
             'show_booking_popup': show_booking_popup,
             'booking_popup_type': booking_popup_type,
+
+            # Payment reminder popup
+            'show_payment_popup': show_payment_popup,
+            'payment_reminder': payment_reminder,
+
+            # Notifications
+            'recent_notifications': recent_notifications,
+            'unread_notification_count': unread_notification_count,
         }
     )
 
@@ -194,7 +286,6 @@ def student_profile(request):
 
             updated_student = form.save()
 
-            # Synchronize email with Django User
             request.user.email = updated_student.email
 
             request.user.save(
@@ -287,7 +378,6 @@ def change_room(request):
 
         return redirect('student_login')
 
-    # A student must already have an assigned room
     if not student.assigned_room:
 
         messages.warning(
@@ -297,7 +387,6 @@ def change_room(request):
 
         return redirect('my_room')
 
-    # Check for an existing pending request
     pending_request = RoomChangeRequest.objects.filter(
         student=student,
         status='pending'
@@ -323,7 +412,6 @@ def change_room(request):
 
             requested_room = form.cleaned_data['requested_room']
 
-            # Recheck availability before saving
             if (
                 not requested_room.is_available
                 or requested_room.available_beds <= 0

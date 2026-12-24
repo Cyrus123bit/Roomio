@@ -34,6 +34,8 @@ urlpatterns = [
 
     # Owner Module
     path('owners/', include('owners.urls')),
+
+    path('notifications/', include('notifications.urls')),
 ]
 
 

@@ -119,7 +119,206 @@
             color: #172554;
         }
 
+        /* NOTIFICATION BELL */
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .notification-wrapper {
+            position: relative;
+        }
+
+        .notification-bell {
+            position: relative;
+            width: 43px;
+            height: 43px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
+            color: #334155;
+            font-size: 21px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .notification-bell:hover {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 19px;
+            height: 19px;
+            padding: 0 5px;
+            background: #ef4444;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notification-dropdown {
+            position: absolute;
+            top: 55px;
+            right: 0;
+            width: 340px;
+            max-width: calc(100vw - 30px);
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(15, 23, 42, 0.15);
+            z-index: 1000;
+            display: none;
+            overflow: hidden;
+        }
+
+        .notification-dropdown.show {
+            display: block;
+            animation: notificationAppear 0.2s ease;
+        }
+
+        @keyframes notificationAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .notification-dropdown-header {
+            padding: 17px 18px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-dropdown-header h4 {
+            margin: 0;
+            font-size: 15px;
+            color: #172554;
+        }
+
+        .notification-dropdown-header span {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        .notification-list {
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            display: flex;
+            gap: 12px;
+            padding: 15px 17px;
+            border-bottom: 1px solid #f1f5f9;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.2s;
+        }
+
+        .notification-item:hover {
+            background: #f8fafc;
+        }
+
+        .notification-item.unread {
+            background: #eff6ff;
+        }
+
+        .notification-item.unread:hover {
+            background: #dbeafe;
+        }
+
+        .notification-item-icon {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background: #dbeafe;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .notification-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notification-item-content h5 {
+            margin: 0 0 5px;
+            font-size: 13px;
+            color: #172554;
+        }
+
+        .notification-item-content p {
+            margin: 0 0 7px;
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .notification-item-content small {
+            color: #94a3b8;
+            font-size: 10px;
+        }
+
+        .notification-empty {
+            padding: 30px 15px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        .notification-empty i {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .notification-footer {
+            padding: 13px;
+            text-align: center;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .notification-footer a {
+            text-decoration: none;
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
         @media (max-width: 480px) {
+            .topbar-right {
+                gap: 10px;
+            }
+
+            .notification-dropdown {
+                right: -65px;
+            }
+
             .booking-popup {
                 padding: 35px 22px;
             }
@@ -197,7 +396,6 @@
                     <span>Raise Complaint</span>
                 </a>
 
-                <!-- GATE PASS LINKS -->
                 <a href="{% url 'apply_gatepass' %}" class="nav-link">
                     <i class="bi bi-pass"></i>
                     <span>Apply Gate Pass</span>
@@ -210,7 +408,6 @@
 
             </nav>
 
-            <!-- SIDEBAR BOTTOM -->
             <div class="sidebar-bottom">
 
                 <div class="help-card">
@@ -248,15 +445,114 @@
                     <p>Your accommodation, made simple.</p>
                 </div>
 
-                <div class="topbar-profile">
+                <div class="topbar-right">
 
-                    <div class="avatar">
-                        {{ student.full_name|first|upper }}
+                    <!-- NOTIFICATION BELL -->
+                    <div class="notification-wrapper">
+
+                        <button type="button" class="notification-bell" id="notificationBell" aria-label="Notifications"
+                            aria-expanded="false">
+
+                            <i class="bi bi-bell"></i>
+
+                            {% if unread_notification_count > 0 %}
+                            <span class="notification-badge">
+                                {{ unread_notification_count }}
+                            </span>
+                            {% endif %}
+
+                        </button>
+
+                        <!-- NOTIFICATION DROPDOWN -->
+                        <div class="notification-dropdown" id="notificationDropdown">
+
+                            <div class="notification-dropdown-header">
+                                <h4>Notifications</h4>
+
+                                <span>
+                                    {{ unread_notification_count }} unread
+                                </span>
+                            </div>
+
+                            <div class="notification-list">
+
+                                {% for notification in recent_notifications %}
+
+                                <a href="{% url 'open_notification' notification.id %}"
+                                    class="notification-item {% if not notification.is_read %}unread{% endif %}">
+
+                                    <div class="notification-item-icon">
+
+                                        {% if notification.notification_type == 'booking' %}
+                                        <i class="bi bi-calendar-check"></i>
+
+                                        {% elif notification.notification_type == 'payment' %}
+                                        <i class="bi bi-credit-card"></i>
+
+                                        {% elif notification.notification_type == 'complaint' %}
+                                        <i class="bi bi-chat-left-text"></i>
+
+                                        {% elif notification.notification_type == 'gatepass' %}
+                                        <i class="bi bi-pass"></i>
+
+                                        {% elif notification.notification_type == 'room_change' %}
+                                        <i class="bi bi-arrow-left-right"></i>
+
+                                        {% else %}
+                                        <i class="bi bi-bell"></i>
+                                        {% endif %}
+
+                                    </div>
+
+                                    <div class="notification-item-content">
+
+                                        <h5>{{ notification.title }}</h5>
+
+                                        <p>{{ notification.message|truncatechars:75 }}</p>
+
+                                        <small>
+                                            {{ notification.created_at|timesince }} ago
+                                        </small>
+
+                                    </div>
+
+                                </a>
+
+                                {% empty %}
+
+                                <div class="notification-empty">
+                                    <i class="bi bi-bell-slash"></i>
+                                    <p>No notifications yet.</p>
+                                </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                            <div class="notification-footer">
+                                <a href="{% url 'student_notifications' %}">
+                                    View all notifications
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+
+                        </div>
+
                     </div>
 
-                    <div>
-                        <h4>{{ student.full_name }}</h4>
-                        <span>Student</span>
+
+                    <!-- STUDENT PROFILE -->
+                    <div class="topbar-profile">
+
+                        <div class="avatar">
+                            {{ student.full_name|first|upper }}
+                        </div>
+
+                        <div>
+                            <h4>{{ student.full_name }}</h4>
+                            <span>Student</span>
+                        </div>
+
                     </div>
 
                 </div>
@@ -491,7 +787,6 @@
                             </a>
 
 
-                            <!-- GATE PASS QUICK ACTIONS -->
                             <a href="{% url 'apply_gatepass' %}" class="action-item">
                                 <div class="action-icon">
                                     <i class="bi bi-pass"></i>
@@ -614,6 +909,44 @@
     </script>
 
     {% endif %}
+
+
+    <!-- NOTIFICATION DROPDOWN SCRIPT -->
+    <script>
+        const notificationBell = document.getElementById('notificationBell');
+        const notificationDropdown = document.getElementById('notificationDropdown');
+
+        if (notificationBell && notificationDropdown) {
+
+            notificationBell.addEventListener('click', function (event) {
+
+                event.stopPropagation();
+
+                notificationDropdown.classList.toggle('show');
+
+                const isExpanded = notificationDropdown.classList.contains('show');
+
+                notificationBell.setAttribute('aria-expanded', isExpanded);
+
+            });
+
+            document.addEventListener('click', function (event) {
+
+                if (
+                    !notificationDropdown.contains(event.target) &&
+                    !notificationBell.contains(event.target)
+                ) {
+
+                    notificationDropdown.classList.remove('show');
+
+                    notificationBell.setAttribute('aria-expanded', 'false');
+
+                }
+
+            });
+
+        }
+    </script>
 
 
     <script src="{% static 'js/student_dashboard.js' %}"></script>

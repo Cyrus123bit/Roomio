@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'gatepasses',
     'mess',
     'bookings',
+    'notifications',
 ]
 
 MIDDLEWARE = [
