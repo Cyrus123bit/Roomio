@@ -1,12 +1,14 @@
+
 from django.urls import path
 from . import views
 
 urlpatterns = [
+    path('', views.student_notifications, name='student_notifications'),
 
     path(
-        '',
-        views.student_notifications,
-        name='student_notifications'
+        'live/',
+        views.live_notifications,
+        name='live_notifications'
     ),
 
     path(
@@ -20,5 +22,4 @@ urlpatterns = [
         views.mark_notification_read,
         name='mark_notification_read'
     ),
-
 ]

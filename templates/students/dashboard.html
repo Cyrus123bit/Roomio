@@ -498,6 +498,9 @@
                                         {% elif notification.notification_type == 'room_change' %}
                                         <i class="bi bi-arrow-left-right"></i>
 
+                                        {% elif notification.notification_type == 'announcement' %}
+                                        <i class="bi bi-megaphone"></i>
+
                                         {% else %}
                                         <i class="bi bi-bell"></i>
                                         {% endif %}
@@ -911,13 +914,21 @@
     {% endif %}
 
 
-    <!-- NOTIFICATION DROPDOWN SCRIPT -->
+    <!-- LIVE NOTIFICATION SCRIPT -->
     <script>
-        const notificationBell = document.getElementById('notificationBell');
-        const notificationDropdown = document.getElementById('notificationDropdown');
+        document.addEventListener('DOMContentLoaded', function () {
 
-        if (notificationBell && notificationDropdown) {
+            const notificationBell = document.getElementById('notificationBell');
+            const notificationDropdown = document.getElementById('notificationDropdown');
+            const notificationList = document.querySelector('.notification-list');
 
+            const liveNotificationUrl = "{% url 'live_notifications' %}";
+
+            if (!notificationBell || !notificationDropdown || !notificationList) {
+                return;
+            }
+
+            // Open and close notification dropdown
             notificationBell.addEventListener('click', function (event) {
 
                 event.stopPropagation();
@@ -930,6 +941,8 @@
 
             });
 
+
+            // Close dropdown when clicking outside
             document.addEventListener('click', function (event) {
 
                 if (
@@ -945,10 +958,192 @@
 
             });
 
-        }
+
+            // Notification icons
+            function getNotificationIcon(type) {
+
+                const icons = {
+                    booking: 'bi-calendar-check',
+                    payment: 'bi-credit-card',
+                    complaint: 'bi-chat-left-text',
+                    gatepass: 'bi-pass',
+                    room_change: 'bi-arrow-left-right',
+                    announcement: 'bi-megaphone',
+                    general: 'bi-bell'
+                };
+
+                return icons[type] || 'bi-bell';
+
+            }
+
+
+            // Update unread badge
+            function updateUnreadBadge(count) {
+
+                let badge = notificationBell.querySelector('.notification-badge');
+
+                if (count > 0) {
+
+                    if (!badge) {
+
+                        badge = document.createElement('span');
+
+                        badge.className = 'notification-badge';
+
+                        notificationBell.appendChild(badge);
+
+                    }
+
+                    badge.textContent = count > 99 ? '99+' : count;
+
+                } else if (badge) {
+
+                    badge.remove();
+
+                }
+
+                const unreadText = document.querySelector(
+                    '.notification-dropdown-header span'
+                );
+
+                if (unreadText) {
+
+                    unreadText.textContent = count + ' unread';
+
+                }
+
+            }
+
+
+            // Render notifications
+            function renderNotifications(notifications) {
+
+                notificationList.replaceChildren();
+
+                if (!notifications || notifications.length === 0) {
+
+                    const empty = document.createElement('div');
+
+                    empty.className = 'notification-empty';
+
+                    const icon = document.createElement('i');
+                    icon.className = 'bi bi-bell-slash';
+
+                    const paragraph = document.createElement('p');
+                    paragraph.textContent = 'No notifications yet.';
+
+                    empty.appendChild(icon);
+                    empty.appendChild(paragraph);
+
+                    notificationList.appendChild(empty);
+
+                    return;
+
+                }
+
+                notifications.forEach(function (notification) {
+
+                    const link = document.createElement('a');
+
+                    link.href = notification.url;
+
+                    link.className = 'notification-item';
+
+                    if (!notification.is_read) {
+                        link.classList.add('unread');
+                    }
+
+                    const iconBox = document.createElement('div');
+
+                    iconBox.className = 'notification-item-icon';
+
+                    const icon = document.createElement('i');
+
+                    icon.className = 'bi ' + getNotificationIcon(notification.type);
+
+                    iconBox.appendChild(icon);
+
+
+                    const content = document.createElement('div');
+
+                    content.className = 'notification-item-content';
+
+
+                    const title = document.createElement('h5');
+
+                    title.textContent = notification.title;
+
+
+                    const message = document.createElement('p');
+
+                    message.textContent = notification.message.length > 75
+                        ? notification.message.substring(0, 75) + '...'
+                        : notification.message;
+
+
+                    const time = document.createElement('small');
+
+                    time.textContent = notification.time_ago;
+
+
+                    content.appendChild(title);
+                    content.appendChild(message);
+                    content.appendChild(time);
+
+
+                    link.appendChild(iconBox);
+                    link.appendChild(content);
+
+                    notificationList.appendChild(link);
+
+                });
+
+            }
+
+
+            // Fetch latest notifications from Django
+            async function fetchLiveNotifications() {
+
+                try {
+
+                    const response = await fetch(liveNotificationUrl, {
+                        method: 'GET',
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        cache: 'no-store'
+                    });
+
+                    if (!response.ok) {
+                        return;
+                    }
+
+                    const data = await response.json();
+
+                    updateUnreadBadge(data.unread_count);
+
+                    renderNotifications(data.notifications);
+
+                } catch (error) {
+
+                    console.error('Notification update failed:', error);
+
+                }
+
+            }
+
+
+            // Initial update
+            fetchLiveNotifications();
+
+            // Automatically refresh every 10 seconds
+            setInterval(fetchLiveNotifications, 10000);
+
+        });
     </script>
 
 
+    <!-- EXISTING DASHBOARD JAVASCRIPT -->
     <script src="{% static 'js/student_dashboard.js' %}"></script>
 
 </body>
